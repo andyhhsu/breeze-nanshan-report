@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>微風南山 2025–2026 工作成效儀表板暨數位作品集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #F5F7FB;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EDF2FA;
+      --bg-navy: #0B1528;
+      --ink-primary: #0B1528;
+      --ink-body: #334155;
+      --ink-muted: #64748B;
+      --brand-royal: #1428A0;
+      --brand-royal-hover: #0E1D7A;
+      --accent-sky: #0284C7;
+      --accent-emerald: #059669;
+      --accent-emerald-bg: #ECFDF5;
+      --border-line: #DCE4F0;
+      --border-strong: #CBD5E1;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --max-w: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Sticky Top Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      font-size: 0.96rem;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 22px;
+      background: var(--brand-royal);
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      padding: 0.42rem 0.8rem;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-body);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--bg-subtle);
+      color: var(--brand-royal);
+    }
+
+    .btn-print {
+      padding: 0.42rem 0.85rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-print:hover {
+      border-color: var(--brand-royal);
+      color: var(--brand-royal);
+      background: var(--bg-subtle);
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero Executive Dashboard */
+    .hero {
+      padding: 3.4rem 0 3.2rem;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5F7FB 100%);
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.5rem;
+      align-items: end;
+      margin-bottom: 2.25rem;
+    }
+
+    .role-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--brand-royal);
+    }
+
+    .role-pill.team {
+      background: #F1F5F9;
+      color: var(--ink-body);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.95rem, 3.4vw, 2.75rem);
+      line-height: 1.2;
+      color: var(--ink-primary);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-lead {
+      font-size: 1rem;
+      color: var(--ink-body);
+      max-width: 64ch;
+    }
+
+    .hero-lead strong {
+      color: var(--ink-primary);
+    }
+
+    .hero-cta-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .hero-cta-note {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .hero-cta-btns {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.62rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--brand-royal);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover { background: var(--brand-royal-hover); }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--brand-royal);
+      color: var(--brand-royal);
+    }
+
+    /* 3 Visual KPI Cards (At-a-Glance Highlights) */
+    .hero-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .hero-kpi {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem 1.55rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      box-shadow: 0 6px 20px rgba(11, 21, 40, 0.04);
+      transition: border-color 0.15s ease;
+    }
+
+    .hero-kpi:hover { border-color: #93B4E8; }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .kpi-tag {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-body);
+    }
+
+    .delta-pill {
+      padding: 0.18rem 0.55rem;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--accent-emerald-bg);
+      color: var(--accent-emerald);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .kpi-big {
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.08;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-big small {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-left: 0.25rem;
+    }
+
+    .kpi-foot {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      border-top: 1px solid #EEF2F7;
+      padding-top: 0.7rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kpi-foot a {
+      color: var(--brand-royal);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    /* Section Shell */
+    .section {
+      padding: 3.75rem 0;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+      color: var(--ink-primary);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      max-width: 66ch;
+    }
+
+    /* ===========================
+       SECTION 1: STORE OPERATIONS
+       =========================== */
+    .ops-visual-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem 2rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .ops-meter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 1.6rem;
+      flex-wrap: wrap;
+    }
+
+    .ops-score-headline {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ops-score-old {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .ops-score-new {
+      font-size: 2.65rem;
+      font-weight: 800;
+      color: var(--brand-royal);
+      line-height: 1;
+    }
+
+    /* Visual Score Gauge with 90-pt Threshold Line */
+    .gauge-block {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .gauge-row {
+      display: grid;
+      grid-template-columns: 112px 1fr 74px;
+      align-items: center;
+      gap: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gauge-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .gauge-track {
+      position: relative;
+      height: 22px;
+      background: #EEF2F7;
+      border-radius: 99px;
+      overflow: visible;
+    }
+
+    .gauge-bar {
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    .gauge-bar.y2025 {
+      width: 84.9%;
+      background: #94A3B8;
+    }
+
+    .gauge-bar.y2026 {
+      width: 90.8%;
+      background: linear-gradient(90deg, #1428A0 0%, #0284C7 100%);
+    }
+
+    .threshold-marker {
+      position: absolute;
+      left: 90%;
+      top: -6px;
+      bottom: -6px;
+      width: 2px;
+      background: var(--accent-emerald);
+      z-index: 2;
+    }
+
+    .threshold-label {
+      position: absolute;
+      left: 90%;
+      top: -26px;
+      transform: translateX(-50%);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+      background: var(--accent-emerald-bg);
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .gauge-val {
+      text-align: right;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--ink-primary);
+    }
+
+    .ops-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .tool-highlight-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+    }
+
+    .tool-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tool-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      color: var(--brand-royal);
+    }
+
+    .tool-highlight-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .tool-summary {
+      font-size: 0.92rem;
+      color: var(--ink-body);
+    }
+
+    .tool-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      padding-top: 0.9rem;
+      border-top: 1px solid #EEF2F7;
+    }
+
+    /* ===========================
+       SECTION 2: SOCIAL MEDIA
+       =========================== */
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 1.35rem;
+      align-items: stretch;
+    }
+
+    .chart-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem 1.8rem;
+    }
+
+    .chart-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+      flex-wrap: wrap;
+    }
+
+    .chart-card-head h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .legend-inline {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 0.35rem;
+    }
+
+    .social-row {
+      padding: 1rem 0;
+      border-top: 1px solid #EEF2F7;
+    }
+
+    .social-row:first-of-type { border-top: none; padding-top: 0; }
+
+    .social-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .social-platform {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .fan-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      background: var(--bg-subtle);
+      color: var(--ink-body);
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hbar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .hbar-line {
+      display: grid;
+      grid-template-columns: 44px 1fr 72px;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hbar-track {
+      height: 14px;
+      background: #EEF2F7;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .hbar-fill-25 { height: 100%; background: #94A3B8; border-radius: 99px; }
+    .hbar-fill-26 { height: 100%; background: var(--brand-royal); border-radius: 99px; }
+
+    .hbar-val { text-align: right; font-weight: 800; color: var(--ink-primary); }
+
+    .line-panel {
+      background: var(--bg-navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .line-tag {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 5px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34D399;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .line-panel h3 { font-size: 1.15rem; font-weight: 800; }
+
+    .line-stat-big {
+      font-size: 2.9rem;
+      font-weight: 800;
+      line-height: 1.05;
+      margin: 0.55rem 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .line-stat-big small {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #94A3B8;
+      margin-left: 0.3rem;
+    }
+
+    .line-panel p {
+      font-size: 0.9rem;
+      color: #CBD5E1;
+    }
+
+    .line-kv {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+      color: #E2E8F0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .line-kv div { display: flex; justify-content: space-between; gap: 0.5rem; }
+    .line-kv strong { color: #38BDF8; }
+
+    /* ===========================
+       SECTION 3: CAMPAIGN VISUAL HIGHLIGHTS
+       =========================== */
+    .campaign-visual-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 1.35rem;
+      align-items: stretch;
+    }
+
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.78rem;
+    }
+
+    .rank-row {
+      display: grid;
+      grid-template-columns: 175px 1fr 76px;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rank-name {
+      font-weight: 700;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rank-name span {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-right: 0.35rem;
+    }
+
+    .rank-track {
+      height: 16px;
+      background: #EEF2F7;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .rank-bar-26 {
+      height: 100%;
+      background: linear-gradient(90deg, #1428A0 0%, #0284C7 100%);
+      border-radius: 6px;
+    }
+
+    .rank-bar-25 {
+      height: 100%;
+      background: #94A3B8;
+      border-radius: 6px;
+    }
+
+    .rank-num {
+      text-align: right;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .highlight-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .hl-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hl-box.dark {
+      background: var(--bg-navy);
+      border-color: var(--bg-navy);
+      color: #FFFFFF;
+    }
+
+    .hl-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-sky);
+      margin-bottom: 0.25rem;
+    }
+
+    .hl-box.dark .hl-label { color: #93C5FD; }
+
+    .hl-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.2rem;
+    }
+
+    .hl-box.dark .hl-val { color: #FFFFFF; }
+
+    .hl-sub {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .hl-box.dark .hl-sub { color: #CBD5E1; }
+
+    /* ===========================
+       SECTION 4: PORTFOLIO GALLERY (BOTTOM)
+       =========================== */
+    .portfolio-section {
+      padding: 4rem 0 4.5rem;
+      background: #FFFFFF;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-line);
+      background: var(--bg-page);
+      color: var(--ink-body);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover { border-color: var(--brand-royal); color: var(--brand-royal); }
+    .filter-btn.active { background: var(--brand-royal); border-color: var(--brand-royal); color: #FFFFFF; }
+
+    .sort-select {
+      padding: 0.45rem 0.8rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    .work-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.95rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .work-card:hover {
+      border-color: #93B4E8;
+      box-shadow: 0 8px 22px rgba(20, 40, 160, 0.06);
+      background: #FFFFFF;
+    }
+
+    .work-card.featured {
+      border-color: #93C5FD;
+      background: #FFFFFF;
+    }
+
+    .work-card[hidden] { display: none; }
+
+    .work-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .work-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brand-royal);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--ink-body);
+    }
+
+    .work-badge.top {
+      background: #DBEAFE;
+      color: var(--brand-royal);
+    }
+
+    .work-badge.ops {
+      background: var(--accent-emerald-bg);
+      color: var(--accent-emerald);
+    }
+
+    .work-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .work-one-liner {
+      font-size: 0.86rem;
+      color: var(--ink-body);
+      line-height: 1.55;
+    }
+
+    .work-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 5px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-line);
+      color: var(--ink-primary);
+    }
+
+    .work-card.featured .stat-chip { background: var(--bg-page); }
+
+    .work-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-line);
+    }
+
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.46rem 0.55rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .btn-preview {
+      background: var(--bg-subtle);
+      color: var(--brand-royal);
+    }
+
+    .btn-preview:hover {
+      background: var(--brand-royal);
+      color: #FFFFFF;
+    }
+
+    .btn-ext {
+      background: #FFFFFF;
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    .btn-ext:hover {
+      border-color: var(--brand-royal);
+      color: var(--brand-royal);
+    }
+
+    /* Live Preview Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(11, 21, 40, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: min(1100px, 96vw);
+      height: min(86vh, 820px);
+      background: #FFFFFF;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-bar {
+      padding: 0.85rem 1.25rem;
+      background: var(--bg-navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-url {
+      font-size: 0.76rem;
+      color: #93C5FD;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .modal-open-btn {
+      padding: 0.42rem 0.85rem;
+      border-radius: 6px;
+      background: var(--accent-sky);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .modal-close-btn {
+      padding: 0.42rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: transparent;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-close-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .modal-frame-wrap {
+      flex: 1;
+      position: relative;
+      background: #F8FAFC;
+    }
+
+    .modal-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .site-footer {
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border-line);
+      background: var(--bg-page);
+    }
+
+    @media (max-width: 960px) {
+      .hero-top,
+      .hero-kpi-grid,
+      .social-grid,
+      .campaign-visual-grid,
+      .ops-tools-grid {
+        grid-template-columns: 1fr;
+      }
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      section[id] {
+        scroll-margin-top: 108px;
+      }
+      .header-inner {
+        padding: 0.65rem 1rem 0.55rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.45rem;
+      }
+      .brand-id {
+        font-size: 0.92rem;
+      }
+      .nav-wrap {
+        width: 100%;
+      }
+      .nav-links {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a {
+        flex-shrink: 0;
+        white-space: nowrap;
+        font-size: 0.84rem;
+        padding: 0.38rem 0.72rem;
+      }
+      .btn-print {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 1rem; }
+      .hero { padding: 2rem 0 2.25rem; }
+      .hero-top { gap: 1.25rem; margin-bottom: 1.5rem; }
+      .hero-cta-btns { flex-direction: column; }
+      .hero-cta-btns .btn-primary,
+      .hero-cta-btns .btn-secondary {
+        width: 100%;
+        min-height: 44px;
+      }
+      .hero-kpi { padding: 1.15rem 1.2rem; }
+      .kpi-big { font-size: 2rem; }
+
+      .section { padding: 2.5rem 0; }
+      .section-head { margin-bottom: 1.25rem; }
+      .ops-visual-card,
+      .chart-card,
+      .line-panel,
+      .tool-highlight-card {
+        padding: 1.25rem 1.15rem;
+      }
+      .ops-score-new { font-size: 2.15rem; }
+      .ops-score-old { font-size: 1.3rem; }
+
+      .gauge-row { grid-template-columns: 76px 1fr 56px; gap: 0.6rem; }
+      .gauge-label { font-size: 0.8rem; }
+      .gauge-val { font-size: 0.88rem; }
+      .threshold-label { transform: translateX(-72%); font-size: 0.7rem; }
+
+      .hbar-line { grid-template-columns: 38px 1fr 58px; gap: 0.5rem; font-size: 0.8rem; }
+
+      .rank-list { gap: 0.9rem; }
+      .rank-row {
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto;
+        gap: 0.35rem 0.5rem;
+      }
+      .rank-name {
+        grid-column: 1 / 2;
+        grid-row: 1 / 2;
+        white-space: normal;
+        font-size: 0.86rem;
+      }
+      .rank-num {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+        font-size: 0.86rem;
+      }
+      .rank-track {
+        grid-column: 1 / -1;
+        grid-row: 2 / 3;
+        height: 12px;
+      }
+
+      .tool-actions { flex-direction: column; }
+      .tool-actions .btn-primary,
+      .tool-actions .btn-secondary {
+        width: 100%;
+        min-height: 44px;
+      }
+
+      .portfolio-section { padding: 2.75rem 0 3.25rem; }
+      .filter-tabs {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .filter-tabs::-webkit-scrollbar { display: none; }
+      .filter-btn { flex-shrink: 0; white-space: nowrap; }
+      .sort-select { width: 100%; min-height: 42px; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .btn-mini { min-height: 42px; font-size: 0.84rem; }
+
+      .modal-backdrop { padding: 0; }
+      .modal-box {
+        width: 100vw;
+        height: 100dvh;
+        border-radius: 0;
+      }
+      .modal-bar { padding: 0.75rem 1rem; }
+      .modal-open-btn,
+      .modal-close-btn { padding: 0.45rem 0.7rem; font-size: 0.8rem; }
+    }
+
+    @media print {
+      .site-header, .toolbar, .hero-cta-box, .work-actions, .tool-actions, .modal-backdrop { display: none !important; }
+      .work-card[hidden] { display: flex !important; }
+      body { background: #FFFFFF; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-id">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>微風南山｜2025–2026 工作成效報告</span>
+      </div>
+      <div class="nav-wrap">
+        <nav class="nav-links" aria-label="主要區塊導覽">
+          <a href="#overview" class="active">亮點總覽</a>
+          <a href="#operations">一、門市店務</a>
+          <a href="#social">二、社群成效</a>
+          <a href="#campaigns">三、活動成效</a>
+          <a href="#outlook">四、2027 展望</a>
+          <a href="#portfolio">專案作品列表</a>
+        </nav>
+        <button type="button" class="btn-print" onclick="window.print()">列印 / 存 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: Executive At-a-Glance Highlights -->
+    <section class="hero" id="overview">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <div class="role-strip">
+              <span class="role-pill">2025 – 2026 雙年度成果報告</span>
+            </div>
+            <h1>2025–2026 微風南山工作成效彙整</h1>
+            <p class="hero-lead">
+              配合門市營運與行銷需求，規劃並建置 <strong>2 套內部店務輔助工具</strong> 與 <strong>10 檔互動活動網頁</strong>，於兩年間穩定提升店務稽核表現、社群曝光度與實體活動參與人數。
+            </p>
+          </div>
+          <div class="hero-cta-box">
+            <div class="hero-cta-note">
+              本頁上半部彙整三大項目年度數據變化，下方另附各項線上專案連結供隨時查閱與實機預覽。
+            </div>
+            <div class="hero-cta-btns">
+              <a href="#operations" class="btn-primary">瀏覽三大成效重點</a>
+              <a href="#portfolio" class="btn-secondary">查看專案列表</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-kpi-grid">
+          <div class="hero-kpi">
+            <div class="kpi-top">
+              <span class="kpi-tag">一、門市店務稽核成績</span>
+              <span class="delta-pill">提升 +5.9 分</span>
+            </div>
+            <div class="kpi-big">90.8<small>分</small></div>
+            <div class="kpi-foot">
+              <span>2025 年 84.9 分 → 突破 90 分門檻</span>
+              <a href="#operations">看詳情</a>
+            </div>
+          </div>
+
+          <div class="hero-kpi">
+            <div class="kpi-top">
+              <span class="kpi-tag">二、2026 全社群總瀏覽</span>
+              <span class="delta-pill">Threads +130.7%</span>
+            </div>
+            <div class="kpi-big">396.8<small>萬次</small></div>
+            <div class="kpi-foot">
+              <span>2025 年 252 萬 → 396 萬</span>
+              <a href="#social">看詳情</a>
+            </div>
+          </div>
+
+          <div class="hero-kpi">
+            <div class="kpi-top">
+              <span class="kpi-tag">三、自製活動年度參與</span>
+              <span class="delta-pill">年增 +68.4%</span>
+            </div>
+            <div class="kpi-big">3,239<small>人次</small></div>
+            <div class="kpi-foot">
+              <span>2025 年 1,923 人 → 3,239 人</span>
+              <a href="#campaigns">看詳情</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Store Operations (Visual Gauge First) -->
+    <section class="section" id="operations">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>一、門市店務協助：稽核成績達 90.8 分</h2>
+            <p>針對門市日常營運需求建置數位稽核與公告複習工具，協助團隊落實巡檢流程並減輕同仁背誦公告的負擔。</p>
+          </div>
+        </div>
+
+        <div class="ops-visual-card">
+          <div class="ops-meter-top">
+            <div>
+              <div style="font-size: 0.85rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 0.25rem;">年度門市店務成績變化</div>
+              <div class="ops-score-headline">
+                <span class="ops-score-old">2025：84.9 分</span>
+                <span style="color: var(--accent-emerald); font-weight: 800;">→</span>
+                <span class="ops-score-new">2026：90.8 分</span>
+                <span class="delta-pill">+5.9 分</span>
+              </div>
+            </div>
+            <div style="font-size: 0.86rem; color: var(--ink-muted); max-width: 44ch;">
+              導入數位自檢與公告練習工具後，團隊在正式稽核前能有效盤點缺失並熟記方案重點，成績穩定跨越 90 分基準線。
+            </div>
+          </div>
+
+          <div class="gauge-block" style="padding-top: 1.2rem;">
+            <div class="gauge-row">
+              <span class="gauge-label">2025 年成績</span>
+              <div class="gauge-track">
+                <div class="threshold-label">90 分優等線</div>
+                <div class="threshold-marker"></div>
+                <div class="gauge-bar y2025"></div>
+              </div>
+              <span class="gauge-val" style="color: var(--ink-muted);">84.9 分</span>
+            </div>
+
+            <div class="gauge-row">
+              <span class="gauge-label">2026 年成績</span>
+              <div class="gauge-track">
+                <div class="threshold-marker"></div>
+                <div class="gauge-bar y2026"></div>
+              </div>
+              <span class="gauge-val" style="color: var(--brand-royal);">90.8 分</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ops-tools-grid">
+          <article class="tool-highlight-card">
+            <div>
+              <div class="tool-head">
+                <span class="tool-badge">營運檢核工具 01</span>
+                <span style="font-size: 0.8rem; color: var(--accent-emerald); font-weight: 700;">主管每日檢核 ＆ 新人上手</span>
+              </div>
+              <h3>微風南山稽核系統</h3>
+              <p class="tool-summary">
+                主要針對新人夥伴設計，協助快速熟悉門市區域與重點檢核項目，並提供主管每日巡檢追蹤使用。
+              </p>
+            </div>
+            <div class="tool-actions">
+              <button type="button" class="btn-primary" data-preview-url="https://andyhhsu.github.io/breeze-audit-/" data-preview-title="微風南山稽核系統">頁內預覽</button>
+              <a class="btn-secondary" href="https://andyhhsu.github.io/breeze-audit-/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
+            </div>
+          </article>
+
+          <article class="tool-highlight-card">
+            <div>
+              <div class="tool-head">
+                <span class="tool-badge">教育訓練工具 02</span>
+                <span style="font-size: 0.8rem; color: var(--accent-sky); font-weight: 700;">全台統一公告・可跨店複製</span>
+              </div>
+              <h3>門市公告練習與記憶系統</h3>
+              <p class="tool-summary">
+                依全台統一的促銷與營運公告建置互動練習題庫，協助同仁於空檔時間複習重點，系統架構亦可完整複製至其他門市使用。
+              </p>
+            </div>
+            <div class="tool-actions">
+              <button type="button" class="btn-primary" data-preview-url="https://samsung-audit-trainer.netlify.app/" data-preview-title="門市公告練習與記憶系統">頁內預覽</button>
+              <a class="btn-secondary" href="https://samsung-audit-trainer.netlify.app/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Social Media Growth -->
+    <section class="section" id="social">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>二、微風南山社群經營成效</h2>
+            <p>將內容重心聚焦於 Threads 與 Facebook，帶動三平台年度總瀏覽量由 252 萬成長至 396.8 萬，年增 57.5%。</p>
+          </div>
+        </div>
+
+        <div class="social-grid">
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <h3>三大平台年度瀏覽量對比</h3>
+              <div class="legend-inline">
+                <span><i class="legend-dot" style="background:#94A3B8;"></i>2025 年</span>
+                <span><i class="legend-dot" style="background:#1428A0;"></i>2026 年</span>
+              </div>
+            </div>
+
+            <div class="social-row">
+              <div class="social-row-head">
+                <div class="social-platform">Threads <span class="fan-chip">粉絲 8,600</span></div>
+                <span class="delta-pill">年增 +130.7%</span>
+              </div>
+              <div class="hbar-group">
+                <div class="hbar-line">
+                  <span style="color:var(--ink-muted); font-weight:600;">2025</span>
+                  <div class="hbar-track"><div class="hbar-fill-25" style="width:43.3%;"></div></div>
+                  <span class="hbar-val">140 萬</span>
+                </div>
+                <div class="hbar-line">
+                  <span style="color:var(--brand-royal); font-weight:700;">2026</span>
+                  <div class="hbar-track"><div class="hbar-fill-26" style="width:100%;"></div></div>
+                  <span class="hbar-val" style="color:var(--brand-royal);">323 萬</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-row">
+              <div class="social-row-head">
+                <div class="social-platform">Facebook <span class="fan-chip">粉絲 15,674</span></div>
+                <span class="delta-pill">年增 +61.9%</span>
+              </div>
+              <div class="hbar-group">
+                <div class="hbar-line">
+                  <span style="color:var(--ink-muted); font-weight:600;">2025</span>
+                  <div class="hbar-track"><div class="hbar-fill-25" style="width:13%;"></div></div>
+                  <span class="hbar-val">42 萬</span>
+                </div>
+                <div class="hbar-line">
+                  <span style="color:var(--brand-royal); font-weight:700;">2026</span>
+                  <div class="hbar-track"><div class="hbar-fill-26" style="width:21.1%;"></div></div>
+                  <span class="hbar-val" style="color:var(--brand-royal);">68 萬</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-row">
+              <div class="social-row-head">
+                <div class="social-platform">Instagram <span class="fan-chip">粉絲 1,375</span></div>
+                <span style="font-size:0.8rem; color:var(--ink-muted); font-weight:600;">資源重心策略轉移至 Threads / FB</span>
+              </div>
+              <div class="hbar-group">
+                <div class="hbar-line">
+                  <span style="color:var(--ink-muted); font-weight:600;">2025</span>
+                  <div class="hbar-track"><div class="hbar-fill-25" style="width:21.7%;"></div></div>
+                  <span class="hbar-val">70 萬</span>
+                </div>
+                <div class="hbar-line">
+                  <span style="color:var(--brand-royal); font-weight:700;">2026</span>
+                  <div class="hbar-track"><div class="hbar-fill-26" style="width:2.6%;"></div></div>
+                  <span class="hbar-val">5.8 萬</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="line-panel">
+            <div>
+              <span class="line-tag">熟客經營與會員累積</span>
+              <h3>LINE@ 官方帳號好友數</h3>
+              <div class="line-stat-big">8,778<small>人</small></div>
+              <p>透過活動網頁的領券與門市兌換流程，將社群瀏覽人潮逐步累積為可持續互動的 LINE@ 好友名單。</p>
+            </div>
+            <div class="line-kv">
+              <div><span>各平台總粉絲與好友</span><strong>34,427 人</strong></div>
+              <div><span>2025《轉轉 Galaxy》</span><strong>單月 +830 好友</strong></div>
+              <div><span>2026《揮汗有禮》</span><strong>單檔 1,032 人次</strong></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Campaign Performance Visual Ranking -->
+    <section class="section" id="campaigns">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>三、自製活動成效：參與人數年增 68.4%</h2>
+            <p>年度參與人數由 2025 年 1,923 人提升至 2026 年 3,239 人，兩年累計 5,162 人次，結合現場互動促進到店體驗與配件銷售。</p>
+          </div>
+          <a href="#portfolio" class="btn-secondary">下方查看全部活動網頁 ↓</a>
+        </div>
+
+        <div class="campaign-visual-grid">
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <h3>各檔自製活動參與人數排行</h3>
+              <div class="legend-inline">
+                <span><i class="legend-dot" style="background:#1428A0;"></i>2026 年度</span>
+                <span><i class="legend-dot" style="background:#94A3B8;"></i>2025 年度</span>
+              </div>
+            </div>
+
+            <div class="rank-list">
+              <div class="rank-row">
+                <div class="rank-name"><span>26.09</span>Galaxy 揮汗有禮</div>
+                <div class="rank-track"><div class="rank-bar-26" style="width: 100%;"></div></div>
+                <div class="rank-num" style="color:var(--brand-royal);">1,567 人</div>
+              </div>
+              <div class="rank-row">
+                <div class="rank-name"><span>26.05</span>Galaxy 星際杯 ＆ 2.0</div>
+                <div class="rank-track"><div class="rank-bar-26" style="width: 75.6%;"></div></div>
+                <div class="rank-num" style="color:var(--brand-royal);">1,185 人</div>
+              </div>
+              <div class="rank-row">
+                <div class="rank-name"><span>25.08</span>轉轉 Galaxy</div>
+                <div class="rank-track"><div class="rank-bar-25" style="width: 53%;"></div></div>
+                <div class="rank-num">830 人</div>
+              </div>
+              <div class="rank-row">
+                <div class="rank-name"><span>26.02</span>Galaxy 馬上有禮</div>
+                <div class="rank-track"><div class="rank-bar-26" style="width: 31.1%;"></div></div>
+                <div class="rank-num" style="color:var(--brand-royal);">487 人</div>
+              </div>
+              <div class="rank-row">
+                <div class="rank-name"><span>25.10</span>Galaxy 挑戰星距離</div>
+                <div class="rank-track"><div class="rank-bar-25" style="width: 17.7%;"></div></div>
+                <div class="rank-num">277 人</div>
+              </div>
+              <div class="rank-row">
+                <div class="rank-name"><span>25.06</span>S25 Edge 配重挑戰</div>
+                <div class="rank-track"><div class="rank-bar-25" style="width: 8.7%;"></div></div>
+                <div class="rank-num">137 人</div>
+              </div>
+              <div class="rank-row">
+                <div class="rank-name"><span>25.07</span>Galaxy 原型人格</div>
+                <div class="rank-track"><div class="rank-bar-25" style="width: 7.4%;"></div></div>
+                <div class="rank-num">116 人</div>
+              </div>
+              <div class="rank-row">
+                <div class="rank-name"><span>25.09</span>Galaxy 夏日燃脂</div>
+                <div class="rank-track"><div class="rank-bar-25" style="width: 5.9%;"></div></div>
+                <div class="rank-num">92 人</div>
+              </div>
+              <div class="rank-row">
+                <div class="rank-name"><span>25.12</span>Galaxy 聖誕新挑戰</div>
+                <div class="rank-track"><div class="rank-bar-25" style="width: 5.4%;"></div></div>
+                <div class="rank-num">84 人</div>
+              </div>
+              <div class="rank-row">
+                <div class="rank-name"><span>25.11</span>Galaxy 怪物</div>
+                <div class="rank-track"><div class="rank-bar-25" style="width: 4.2%;"></div></div>
+                <div class="rank-num">66 人</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="highlight-stack">
+            <div class="hl-box dark">
+              <div class="hl-label">年度參與人數成長</div>
+              <div class="hl-val">1,923 → 3,239 人</div>
+              <div class="hl-sub">2026 三檔自製活動合計達 3,239 人，較前一年淨增 1,316 人次，成長 68.4%。</div>
+            </div>
+            <div class="hl-box">
+              <div class="hl-label">最高線上互動紀錄</div>
+              <div class="hl-val">60,439 次遊玩</div>
+              <div class="hl-sub">2025《S25 Edge 輕巧配重挑戰賽》吸引 2,332 名新客參與並帶動門市兌換。</div>
+            </div>
+            <div class="hl-box">
+              <div class="hl-label">體驗帶動銷售轉換</div>
+              <div class="hl-val">手錶銷售提升約 10%</div>
+              <div class="hl-sub">2026《Galaxy 揮汗有禮》累積 1,567 人參與，發放 1,188 張配件 9 折券，實際使用率約 1%。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 2027 Outlook -->
+    <section class="section" id="outlook">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>四、2027 年規劃與展望</h2>
+            <p>延續 2025–2026 年驗證有效的作法，將活動經驗模組化、工具跨店複製，並進一步優化體驗後的實際轉換率。</p>
+          </div>
+        </div>
+
+        <div class="hero-kpi-grid">
+          <div class="hero-kpi">
+            <div>
+              <div class="kpi-top" style="margin-bottom:0.55rem;">
+                <span class="tool-badge">方向 01｜活動模板化</span>
+              </div>
+              <h3 style="font-size:1.12rem; font-weight:800; color:var(--ink-primary); margin-bottom:0.45rem;">建立標準互動模板，縮短上線時程</h3>
+              <p style="font-size:0.88rem; color:var(--ink-body); line-height:1.6;">
+                將刮刮樂、轉盤、心理測驗與體驗挑戰整理為標準化模板，未來配合新機上市或節慶檔期時，可更快速調整視覺與文案上線。
+              </p>
+            </div>
+            <div class="kpi-foot">
+              <span>目標：提升檔期反應速度與穩定來客</span>
+            </div>
+          </div>
+
+          <div class="hero-kpi">
+            <div>
+              <div class="kpi-top" style="margin-bottom:0.55rem;">
+                <span class="tool-badge" style="background:var(--accent-emerald-bg); color:var(--accent-emerald);">方向 02｜系統跨店複製</span>
+              </div>
+              <h3 style="font-size:1.12rem; font-weight:800; color:var(--ink-primary); margin-bottom:0.45rem;">推廣公告練習系統至其他門市</h3>
+              <p style="font-size:0.88rem; color:var(--ink-body); line-height:1.6;">
+                因門市公告為全台統一規範，公告練習與記憶系統具備高度可複製性，2027 年可評估開放友店試用，同時持續微調稽核檢核項目。
+              </p>
+            </div>
+            <div class="kpi-foot">
+              <span>目標：擴大工具效益並維持 90 分以上水準</span>
+            </div>
+          </div>
+
+          <div class="hero-kpi">
+            <div>
+              <div class="kpi-top" style="margin-bottom:0.55rem;">
+                <span class="tool-badge" style="background:#E0F2FE; color:#0369A1;">方向 03｜轉換率優化</span>
+              </div>
+              <h3 style="font-size:1.12rem; font-weight:800; color:var(--ink-primary); margin-bottom:0.45rem;">拉高優惠券核銷與穿戴導購</h3>
+              <p style="font-size:0.88rem; color:var(--ink-body); line-height:1.6;">
+                延續手錶銷售成長約 10% 的經驗，針對配件 9 折券約 1% 的使用率，未來可透過縮短券期與現場體驗動線引導，提升實際兌換成交。
+              </p>
+            </div>
+            <div class="kpi-foot">
+              <span>目標：強化活動體驗與門市業績連結</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Complete Interactive Portfolio (At Bottom, Opt-In Deep Dive) -->
+    <section class="portfolio-section" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>專案作品列表</h2>
+            <p>彙整 2025–2026 年間配合門市檔期規劃建置之 10 檔互動活動網頁與 2 套店務輔助系統，點擊「頁內預覽」或「開啟網頁」即可檢視實際畫面。</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="篩選作品類別">
+            <button type="button" class="filter-btn active" data-filter="all">全部專案</button>
+            <button type="button" class="filter-btn" data-filter="2026">2026 自製活動</button>
+            <button type="button" class="filter-btn" data-filter="2025">2025 自製活動</button>
+            <button type="button" class="filter-btn" data-filter="ops">門市店務系統</button>
+          </div>
+          <select id="sortSelect" class="sort-select" aria-label="排序方式">
+            <option value="newest">排序：最新專案優先</option>
+            <option value="impact">排序：參與人數由高到低</option>
+          </select>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+          <!-- 10. 2026 9-10月 -->
+          <article class="work-card featured" data-cat="2026" data-order="12" data-impact="1567">
+            <div>
+              <div class="work-meta">
+                <span class="work-date">2026 年 9–10 月</span>
+                <span class="work-badge top">單檔最高參與</span>
+              </div>
+              <h3 class="work-title">Galaxy 揮汗有禮</h3>
+              <p class="work-one-liner">結合運動挑戰與分級贈品機制，發放 1,188 張配件 9 折券，券面使用率約 1%，並帶動手錶銷售提升約 10%。</p>
+            </div>
+            <div>
+              <div class="work-stats">
+                <span class="stat-chip">參與 1,567 人</span>
+                <span class="stat-chip">手錶銷售 +10%</span>
+                <span class="stat-chip">LINE@ 1,032</span>
+              </div>
+              <div class="work-actions" style="margin-top:0.8rem;">
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Galaxy-Sport/" data-preview-title="Galaxy 揮汗有禮">頁內預覽</button>
+                <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/Galaxy-Sport/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. 2026 5-6月 -->
+          <article class="work-card featured" data-cat="2026" data-order="11" data-impact="1185">
+            <div>
+              <div class="work-meta">
+                <span class="work-date">2026 年 5–6 月</span>
+                <span class="work-badge top">跨月雙期活動</span>
+              </div>
+              <h3 class="work-title">Galaxy 星際杯 ＆ 星際杯 2.0</h3>
+              <p class="work-one-liner">5 月首推吸引 810 人參與、觸及轉換率 12.1%，6 月延續推出 2.0 版再添 375 人，維持連續兩個月的穩定體驗人潮。</p>
+            </div>
+            <div>
+              <div class="work-stats">
+                <span class="stat-chip">雙期 1,185 人</span>
+                <span class="stat-chip">分享 785 次</span>
+              </div>
+              <div class="work-actions" style="margin-top:0.8rem;">
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/breeze-galaxycup/" data-preview-title="Galaxy 星際杯 ＆ 星際杯 2.0">頁內預覽</button>
+                <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/breeze-galaxycup/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. 2026 2月 -->
+          <article class="work-card featured" data-cat="2026" data-order="10" data-impact="487">
+            <div>
+              <div class="work-meta">
+                <span class="work-date">2026 年 2 月</span>
+                <span class="work-badge top">新春檔期活動</span>
+              </div>
+              <h3 class="work-title">Galaxy 馬上有禮</h3>
+              <p class="work-one-liner">配合新春檔期推出數位刮刮卡活動，20 天吸引近 500 人到店體驗，社群貼文累積 1,362 讚與 483 次分享。</p>
+            </div>
+            <div>
+              <div class="work-stats">
+                <span class="stat-chip">參與 487 人</span>
+                <span class="stat-chip">觸及 44,230</span>
+                <span class="stat-chip">1,362 讚</span>
+              </div>
+              <div class="work-actions" style="margin-top:0.8rem;">
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Breeze-Scratch/" data-preview-title="Galaxy 馬上有禮">頁內預覽</button>
+                <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/Breeze-Scratch/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ops 1 -->
+          <article class="work-card featured" data-cat="ops" data-order="9" data-impact="908">
+            <div>
+              <div class="work-meta">
+                <span class="work-date">店務數位工具</span>
+                <span class="work-badge ops">稽核 90.8 分</span>
+              </div>
+              <h3 class="work-title">微風南山稽核系統</h3>
+              <p class="work-one-liner">針對新人夥伴設計門市區域與重點檢核項目，並提供主管每日檢核使用，協助年度成績自 84.9 提升至 90.8 分。</p>
+            </div>
+            <div>
+              <div class="work-stats">
+                <span class="stat-chip">成績 +5.9 分</span>
+                <span class="stat-chip">主管每日檢核</span>
+              </div>
+              <div class="work-actions" style="margin-top:0.8rem;">
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/breeze-audit-/" data-preview-title="微風南山稽核系統">頁內預覽</button>
+                <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/breeze-audit-/" target="_blank" rel="noopener noreferrer">開啟系統 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ops 2 -->
+          <article class="work-card featured" data-cat="ops" data-order="8" data-impact="900">
+            <div>
+              <div class="work-meta">
+                <span class="work-date">店務教育工具</span>
+                <span class="work-badge ops">減輕背誦負擔</span>
+              </div>
+              <h3 class="work-title">門市公告練習與記憶系統</h3>
+              <p class="work-one-liner">依全台統一公告內容建置互動複習題庫，協助同仁於空檔時間掌握重點，系統亦可完整複製至其他門市。</p>
+            </div>
+            <div>
+              <div class="work-stats">
+                <span class="stat-chip">全台統一公告</span>
+                <span class="stat-chip">可跨店複製</span>
+              </div>
+              <div class="work-actions" style="margin-top:0.8rem;">
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://samsung-audit-trainer.netlify.app/" data-preview-title="門市公告練習與記憶系統">頁內預覽</button>
+                <a class="btn-mini btn-ext" href="https://samsung-audit-trainer.netlify.app/" target="_blank" rel="noopener noreferrer">開啟系統 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. 2025 12月 -->
+          <article class="work-card" data-cat="2025" data-order="7" data-impact="84">
+            <div>
+              <div class="work-meta">
+                <span class="work-date">2025 年 12 月</span>
+                <span class="work-badge">現場＋線上</span>
+              </div>
+              <h3 class="work-title">Galaxy 聖誕新挑戰</h3>
+              <p class="work-one-liner">配合信義區歲末聖誕檔期設計線上與現場遊戲，累計 3,925 次遊玩與 1,122 次線上登記，引導顧客到店兌換。</p>
+            </div>
+            <div>
+              <div class="work-stats">
+                <span class="stat-chip">遊玩 3,925 次</span>
+                <span class="stat-chip">兌換 84 人</span>
+              </div>
+              <div class="work-actions" style="margin-top:0.8rem;">
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Galaxy-Christmas-Challenge/" data-preview-title="Galaxy 聖誕新挑戰">頁內預覽</button>
+                <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/Galaxy-Christmas-Challenge/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. 2025 11月 -->
+          <article class="work-card" data-cat="2025" data-order="6" data-impact="66">
+            <div>
+              <div class="work-meta">
+                <span class="work-date">2025 年 11 月</span>
+                <span class="work-badge">純線上互動</span>
+              </div>
+              <h3 class="work-title">Galaxy 怪物</h3>
+              <p class="work-one-liner">怪獸主題線上問答闖關，首日累積 288 次答題，社群導流至活動網頁轉換率達 19.5%。</p>
+            </div>
+            <div>
+              <div class="work-stats">
+                <span class="stat-chip">網頁人流 1,540</span>
+                <span class="stat-chip">答題 456 次</span>
+              </div>
+              <div class="work-actions" style="margin-top:0.8rem;">
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Galaxy-Monster/" data-preview-title="Galaxy 怪物">頁內預覽</button>
+                <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/Galaxy-Monster/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. 2025 10月 -->
+          <article class="work-card" data-cat="2025" data-order="5" data-impact="277">
+            <div>
+              <div class="work-meta">
+                <span class="work-date">2025 年 10 月</span>
+                <span class="work-badge">門市現場</span>
+              </div>
+              <h3 class="work-title">Galaxy 挑戰星距離</h3>
+              <p class="work-one-liner">聚焦旗艦機高倍數遠距變焦功能，透過實機距離猜測與轉盤抽獎，於雙十連假帶動現場體驗人潮。</p>
+            </div>
+            <div>
+              <div class="work-stats">
+                <span class="stat-chip">參與 277 人</span>
+                <span class="stat-chip">猜測 272 次</span>
+              </div>
+              <div class="work-actions" style="margin-top:0.8rem;">
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Breeze-Distance-Challenge/" data-preview-title="Galaxy 挑戰星距離">頁內預覽</button>
+                <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/Breeze-Distance-Challenge/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. 2025 9月 -->
+          <article class="work-card" data-cat="2025" data-order="4" data-impact="92">
+            <div>
+              <div class="work-meta">
+                <span class="work-date">2025 年 9 月</span>
+                <span class="work-badge">門市現場</span>
+              </div>
+              <h3 class="work-title">Galaxy 夏日燃脂挑戰</h3>
+              <p class="work-one-liner">結合穿戴裝置身體組成量測概念，設計「初測＋14 次回測追蹤」機制鼓勵顧客二次回訪體驗。</p>
+            </div>
+            <div>
+              <div class="work-stats">
+                <span class="stat-chip">參與 92 人</span>
+                <span class="stat-chip">觸及 24,176</span>
+              </div>
+              <div class="work-actions" style="margin-top:0.8rem;">
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/breeze-inboody/" data-preview-title="Galaxy 夏日燃脂挑戰">頁內預覽</button>
+                <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/breeze-inboody/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. 2025 8月 -->
+          <article class="work-card" data-cat="2025" data-order="3" data-impact="830">
+            <div>
+              <div class="work-meta">
+                <span class="work-date">2025 年 8 月</span>
+                <span class="work-badge top">2025 參與最高</span>
+              </div>
+              <h3 class="work-title">轉轉 Galaxy</h3>
+              <p class="work-one-liner">搭配講座與 Workshop 發放 834 張兌換券，單月帶動 LINE@ 好友淨增 830 人與 7.4 萬社群觸及。</p>
+            </div>
+            <div>
+              <div class="work-stats">
+                <span class="stat-chip">參與 830 人</span>
+                <span class="stat-chip">LINE@ +830</span>
+              </div>
+              <div class="work-actions" style="margin-top:0.8rem;">
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/breeze-Prize-Wheel/" data-preview-title="轉轉 Galaxy">頁內預覽</button>
+                <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/breeze-Prize-Wheel/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. 2025 7月 -->
+          <article class="work-card" data-cat="2025" data-order="2" data-impact="116">
+            <div>
+              <div class="work-meta">
+                <span class="work-date">2025 年 7 月</span>
+                <span class="work-badge">現場＋線上</span>
+              </div>
+              <h3 class="work-title">解鎖你的 Galaxy 原型人格</h3>
+              <p class="work-one-liner">互動心理測驗配合 Threads 擴散、填寫完成率達 75.7%，結合門市現翠茶兌換引導顧客到店。</p>
+            </div>
+            <div>
+              <div class="work-stats">
+                <span class="stat-chip">參與 116 人</span>
+                <span class="stat-chip">測驗 550 次</span>
+              </div>
+              <div class="work-actions" style="margin-top:0.8rem;">
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Galaxy-Archetype-Quiz/" data-preview-title="解鎖你的 Galaxy 原型人格">頁內預覽</button>
+                <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/Galaxy-Archetype-Quiz/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 1. 2025 6月 -->
+          <article class="work-card" data-cat="2025" data-order="1" data-impact="137">
+            <div>
+              <div class="work-meta">
+                <span class="work-date">2025 年 6 月</span>
+                <span class="work-badge top">6 萬次遊玩</span>
+              </div>
+              <h3 class="work-title">S25 Edge 輕巧配重挑戰賽</h3>
+              <p class="work-one-liner">緊扣新機輕薄賣點開發線上配重遊戲，吸引 2,332 名新客與 60,439 次點擊，並帶動顧客至門市兌換。</p>
+            </div>
+            <div>
+              <div class="work-stats">
+                <span class="stat-chip">遊玩 60,439 次</span>
+                <span class="stat-chip">兌換 137 人</span>
+              </div>
+              <div class="work-actions" style="margin-top:0.8rem;">
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/breezesamsung-S25Edge-Challenge/" data-preview-title="S25 Edge 輕巧配重挑戰賽">頁內預覽</button>
+                <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/breezesamsung-S25Edge-Challenge/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      微風南山 2025–2026 工作成效報告
+    </div>
+  </footer>
+
+  <!-- Live Interactive Preview Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-bar">
+        <div class="modal-title-wrap">
+          <div class="modal-title" id="modalTitle">作品即時預覽</div>
+          <div class="modal-url" id="modalUrl"></div>
+        </div>
+        <div class="modal-controls">
+          <a id="modalExternal" class="modal-open-btn" href="#" target="_blank" rel="noopener noreferrer">新分頁開啟 ↗</a>
+          <button type="button" class="modal-close-btn" id="modalClose">關閉 (Esc)</button>
+        </div>
+      </div>
+      <div class="modal-frame-wrap">
+        <iframe id="modalFrame" class="modal-frame" title="線上作品預覽視窗"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Portfolio Filter & Sort
+      const grid = document.getElementById('portfolioGrid');
+      const cards = Array.from(grid.querySelectorAll('.work-card'));
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const sortSelect = document.getElementById('sortSelect');
+      let currentFilter = 'all';
+
+      function applyFilterAndSort() {
+        const mode = sortSelect.value;
+        const sorted = [...cards].sort((a, b) => {
+          if (mode === 'impact') {
+            return Number(b.dataset.impact) - Number(a.dataset.impact);
+          }
+          return Number(b.dataset.order) - Number(a.dataset.order);
+        });
+        sorted.forEach((card) => {
+          const match = currentFilter === 'all' || card.dataset.cat === currentFilter;
+          card.hidden = !match;
+          grid.appendChild(card);
+        });
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.dataset.filter;
+          applyFilterAndSort();
+        });
+      });
+
+      sortSelect.addEventListener('change', applyFilterAndSort);
+
+      // 2. Live Preview Modal
+      const modal = document.getElementById('previewModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalUrl = document.getElementById('modalUrl');
+      const modalExt = document.getElementById('modalExternal');
+      const modalFrame = document.getElementById('modalFrame');
+      const modalClose = document.getElementById('modalClose');
+
+      function openPreview(url, title) {
+        modalTitle.textContent = title;
+        modalUrl.textContent = url;
+        modalExt.href = url;
+        modalFrame.src = url;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closePreview() {
+        modal.classList.remove('open');
+        modalFrame.src = 'about:blank';
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-preview-url]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openPreview(btn.dataset.previewUrl, btn.dataset.previewTitle);
+        });
+      });
+
+      modalClose.addEventListener('click', closePreview);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closePreview();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closePreview();
+      });
+
+      // 3. Scroll-Spy Active Navigation
+      const sections = ['overview', 'operations', 'social', 'campaigns', 'outlook', 'portfolio'].map((id) =>
+        document.getElementById(id)
+      );
+      const navLinks = document.querySelectorAll('.nav-links a');
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY + 140;
+        let currentId = 'overview';
+        sections.forEach((sec) => {
+          if (sec && sec.offsetTop <= y) currentId = sec.id;
+        });
+        navLinks.forEach((a) => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+        });
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
