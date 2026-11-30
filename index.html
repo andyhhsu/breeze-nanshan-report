@@ -11,26 +11,46 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-page: #F5F7FB;
+      /* Semantic Palette - Swiss Executive Dashboard (WCAG AA >= 4.5:1) */
+      --bg-page: #F4F7FB;
       --bg-surface: #FFFFFF;
       --bg-subtle: #EDF2FA;
       --bg-navy: #0B1528;
+      --bg-navy-elevated: #13223D;
       --ink-primary: #0B1528;
       --ink-body: #334155;
-      --ink-muted: #64748B;
+      --ink-muted: #475569;
       --brand-royal: #1428A0;
       --brand-royal-hover: #0E1D7A;
       --accent-sky: #0284C7;
-      --accent-emerald: #059669;
+      --accent-sky-bg: #E0F2FE;
+      --accent-emerald: #047857;
       --accent-emerald-bg: #ECFDF5;
       --border-line: #DCE4F0;
       --border-strong: #CBD5E1;
-      --radius-lg: 16px;
+
+      /* 4/8px Spacing Scale */
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+
+      /* Radii & Motion */
+      --radius-sm: 6px;
       --radius-md: 10px;
+      --radius-lg: 16px;
+      --ease-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --dur-fast: 180ms;
+      --dur-chart: 650ms;
       --max-w: 1180px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
 
     body {
@@ -42,13 +62,17 @@
       overflow-x: hidden;
     }
 
-    section[id] {
-      scroll-margin-top: 84px;
-    }
-
     a { color: inherit; text-decoration: none; }
 
-    /* Sticky Top Navigation */
+    /* Accessible Focus Ring */
+    :focus-visible {
+      outline: 2px solid var(--brand-royal);
+      outline-offset: 2px;
+    }
+
+    section[id] { scroll-margin-top: 84px; }
+
+    /* Sticky Top Navigation + Reading Progress Bar */
     .site-header {
       position: sticky;
       top: 0;
@@ -61,11 +85,11 @@
     .header-inner {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0.8rem 1.5rem;
+      padding: var(--space-3) var(--space-6);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: var(--space-4);
     }
 
     .brand-id {
@@ -74,14 +98,14 @@
       gap: 0.65rem;
       font-weight: 800;
       color: var(--ink-primary);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       white-space: nowrap;
     }
 
     .brand-mark {
       width: 10px;
       height: 22px;
-      background: var(--brand-royal);
+      background: linear-gradient(180deg, var(--brand-royal) 0%, var(--accent-sky) 100%);
       border-radius: 3px;
       flex-shrink: 0;
     }
@@ -89,24 +113,24 @@
     .nav-wrap {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: var(--space-2);
       flex-wrap: wrap;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: var(--space-1);
       flex-wrap: wrap;
     }
 
     .nav-links a {
-      padding: 0.42rem 0.8rem;
+      padding: 0.44rem 0.78rem;
       border-radius: 7px;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       color: var(--ink-body);
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: background-color var(--dur-fast) var(--ease-smooth), color var(--dur-fast) var(--ease-smooth);
     }
 
     .nav-links a:hover,
@@ -116,7 +140,10 @@
     }
 
     .btn-print {
-      padding: 0.42rem 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.44rem 0.85rem;
       border-radius: 7px;
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
@@ -125,7 +152,7 @@
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: border-color var(--dur-fast) var(--ease-smooth), color var(--dur-fast) var(--ease-smooth), background-color var(--dur-fast) var(--ease-smooth);
     }
 
     .btn-print:hover {
@@ -134,57 +161,78 @@
       background: var(--bg-subtle);
     }
 
+    .read-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand-royal) 0%, var(--accent-sky) 100%);
+      transition: width 80ms linear;
+      pointer-events: none;
+    }
+
     .container {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 1.5rem;
+      padding: 0 var(--space-6);
     }
 
-    /* Hero Executive Dashboard */
+    .icon-svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .icon-svg-sm {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* Hero Executive Scoreboard */
     .hero {
-      padding: 3.4rem 0 3.2rem;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F5F7FB 100%);
+      padding: var(--space-12) 0 var(--space-10);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-page) 100%);
       border-bottom: 1px solid var(--border-line);
     }
 
     .hero-top {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 2.5rem;
+      grid-template-columns: 1.28fr 0.72fr;
+      gap: var(--space-8);
       align-items: end;
-      margin-bottom: 2.25rem;
+      margin-bottom: var(--space-8);
     }
 
     .role-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
     }
 
     .role-pill {
       display: inline-flex;
       align-items: center;
-      padding: 0.3rem 0.75rem;
-      border-radius: 6px;
+      gap: 0.4rem;
+      padding: 0.3rem 0.78rem;
+      border-radius: var(--radius-sm);
       font-size: 0.82rem;
       font-weight: 700;
       background: var(--bg-subtle);
       color: var(--brand-royal);
     }
 
-    .role-pill.team {
-      background: #F1F5F9;
-      color: var(--ink-body);
-    }
-
     .hero h1 {
-      font-size: clamp(1.95rem, 3.4vw, 2.75rem);
+      font-size: clamp(1.95rem, 3.3vw, 2.7rem);
       line-height: 1.2;
       color: var(--ink-primary);
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 0.85rem;
+      margin-bottom: var(--space-3);
     }
 
     .hero-lead {
@@ -193,29 +241,28 @@
       max-width: 64ch;
     }
 
-    .hero-lead strong {
-      color: var(--ink-primary);
-    }
+    .hero-lead strong { color: var(--ink-primary); }
 
     .hero-cta-box {
       background: var(--bg-surface);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-md);
-      padding: 1.15rem 1.25rem;
+      padding: var(--space-5);
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
+      gap: var(--space-3);
+      box-shadow: 0 4px 16px rgba(11, 21, 40, 0.03);
     }
 
     .hero-cta-note {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--ink-muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .hero-cta-btns {
       display: flex;
-      gap: 0.6rem;
+      gap: var(--space-2);
       flex-wrap: wrap;
     }
 
@@ -224,14 +271,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
-      padding: 0.62rem 1.1rem;
+      gap: 0.42rem;
+      padding: 0.64rem 1.1rem;
       border-radius: 8px;
+      font-family: inherit;
       font-weight: 700;
       font-size: 0.88rem;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: all 0.15s ease;
+      transition: background-color var(--dur-fast) var(--ease-smooth), border-color var(--dur-fast) var(--ease-smooth), color var(--dur-fast) var(--ease-smooth), box-shadow var(--dur-fast) var(--ease-smooth);
     }
 
     .btn-primary {
@@ -239,7 +287,10 @@
       color: #FFFFFF;
     }
 
-    .btn-primary:hover { background: var(--brand-royal-hover); }
+    .btn-primary:hover {
+      background: var(--brand-royal-hover);
+      box-shadow: 0 4px 12px rgba(20, 40, 160, 0.22);
+    }
 
     .btn-secondary {
       background: var(--bg-surface);
@@ -253,43 +304,77 @@
       color: var(--brand-royal);
     }
 
-    /* 3 Visual KPI Cards (At-a-Glance Highlights) */
+    /* 3 Visual KPI Cards */
     .hero-kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.2rem;
+      gap: var(--space-5);
     }
 
     .hero-kpi {
       background: var(--bg-surface);
       border: 1px solid var(--border-line);
+      border-top: 3px solid var(--brand-royal);
       border-radius: var(--radius-lg);
-      padding: 1.45rem 1.55rem;
+      padding: var(--space-6);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: var(--space-3);
       box-shadow: 0 6px 20px rgba(11, 21, 40, 0.04);
-      transition: border-color 0.15s ease;
+      transition: border-color var(--dur-fast) var(--ease-smooth), box-shadow var(--dur-fast) var(--ease-smooth);
     }
 
-    .hero-kpi:hover { border-color: #93B4E8; }
+    .hero-kpi:hover {
+      border-color: #93B4E8;
+      border-top-color: var(--brand-royal);
+      box-shadow: 0 10px 26px rgba(20, 40, 160, 0.07);
+    }
 
     .kpi-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
+      gap: var(--space-2);
+    }
+
+    .kpi-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-width: 0;
+    }
+
+    .kpi-icon-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--brand-royal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-icon-badge.emerald {
+      background: var(--accent-emerald-bg);
+      color: var(--accent-emerald);
+    }
+
+    .kpi-icon-badge.sky {
+      background: var(--accent-sky-bg);
+      color: var(--accent-sky);
     }
 
     .kpi-tag {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: var(--ink-body);
+      color: var(--ink-primary);
     }
 
     .delta-pill {
-      padding: 0.18rem 0.55rem;
+      padding: 0.2rem 0.58rem;
       border-radius: 99px;
       font-size: 0.78rem;
       font-weight: 800;
@@ -300,7 +385,7 @@
     }
 
     .kpi-big {
-      font-size: 2.35rem;
+      font-size: 2.45rem;
       font-weight: 800;
       color: var(--ink-primary);
       line-height: 1.08;
@@ -323,17 +408,22 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: var(--space-2);
+      font-variant-numeric: tabular-nums;
     }
 
     .kpi-foot a {
       color: var(--brand-royal);
       font-weight: 700;
       font-size: 0.82rem;
+      white-space: nowrap;
     }
+
+    .kpi-foot a:hover { text-decoration: underline; }
 
     /* Section Shell */
     .section {
-      padding: 3.75rem 0;
+      padding: var(--space-12) 0;
       border-bottom: 1px solid var(--border-line);
     }
 
@@ -341,13 +431,13 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 1.25rem;
-      margin-bottom: 1.75rem;
+      gap: var(--space-5);
+      margin-bottom: var(--space-6);
       flex-wrap: wrap;
     }
 
     .section-head h2 {
-      font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+      font-size: clamp(1.42rem, 2.3vw, 1.85rem);
       color: var(--ink-primary);
       font-weight: 800;
       letter-spacing: -0.015em;
@@ -361,22 +451,23 @@
     }
 
     /* ===========================
-       SECTION 1: STORE OPERATIONS
+       SECTION 1: STORE OPERATIONS (BULLET CHART)
        =========================== */
     .ops-visual-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-lg);
-      padding: 1.85rem 2rem;
-      margin-bottom: 1.35rem;
+      padding: var(--space-8);
+      margin-bottom: var(--space-5);
+      box-shadow: 0 4px 16px rgba(11, 21, 40, 0.03);
     }
 
     .ops-meter-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 1.5rem;
-      margin-bottom: 1.6rem;
+      gap: var(--space-6);
+      margin-bottom: var(--space-6);
       flex-wrap: wrap;
     }
 
@@ -389,31 +480,55 @@
     }
 
     .ops-score-old {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 700;
       color: var(--ink-muted);
     }
 
     .ops-score-new {
-      font-size: 2.65rem;
+      font-size: 2.6rem;
       font-weight: 800;
       color: var(--brand-royal);
       line-height: 1;
     }
 
-    /* Visual Score Gauge with 90-pt Threshold Line */
+    .bullet-legend {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: var(--space-5);
+    }
+
+    .bullet-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+    }
+
+    .bullet-swatch {
+      width: 12px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
     .gauge-block {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: var(--space-4);
       position: relative;
+      padding-top: var(--space-5);
     }
 
     .gauge-row {
       display: grid;
-      grid-template-columns: 112px 1fr 74px;
+      grid-template-columns: 112px 1fr 78px;
       align-items: center;
-      gap: 1rem;
+      gap: var(--space-4);
       font-variant-numeric: tabular-nums;
     }
 
@@ -425,50 +540,77 @@
 
     .gauge-track {
       position: relative;
-      height: 22px;
-      background: #EEF2F7;
-      border-radius: 99px;
+      height: 24px;
+      border-radius: 6px;
       overflow: visible;
+      display: flex;
+      background: linear-gradient(90deg,
+        #E8EEF6 0%, #E8EEF6 75%,
+        #DCE7F5 75%, #DCE7F5 90%,
+        #D1FAE5 90%, #D1FAE5 100%
+      );
     }
 
     .gauge-bar {
-      height: 100%;
-      border-radius: 99px;
+      position: relative;
+      z-index: 1;
+      height: 14px;
+      margin: 5px 0;
+      border-radius: 0 4px 4px 0;
+      width: 0;
+      transition: width var(--dur-chart) var(--ease-smooth);
     }
 
-    .gauge-bar.y2025 {
-      width: 84.9%;
-      background: #94A3B8;
-    }
+    .gauge-bar.y2025 { background: #64748B; }
+    .gauge-bar.y2026 { background: linear-gradient(90deg, var(--brand-royal) 0%, var(--accent-sky) 100%); }
 
-    .gauge-bar.y2026 {
-      width: 90.8%;
-      background: linear-gradient(90deg, #1428A0 0%, #0284C7 100%);
-    }
+    .gauge-block.is-visible .gauge-bar.y2025 { width: 84.9%; }
+    .gauge-block.is-visible .gauge-bar.y2026 { width: 90.8%; }
 
     .threshold-marker {
       position: absolute;
       left: 90%;
-      top: -6px;
-      bottom: -6px;
+      top: -5px;
+      bottom: -5px;
       width: 2px;
-      background: var(--accent-emerald);
+      border-left: 2px dashed var(--accent-emerald);
       z-index: 2;
+      pointer-events: none;
     }
 
     .threshold-label {
       position: absolute;
       left: 90%;
-      top: -26px;
+      top: -28px;
       transform: translateX(-50%);
       font-size: 0.74rem;
       font-weight: 800;
       color: var(--accent-emerald);
       background: var(--accent-emerald-bg);
-      padding: 0.1rem 0.45rem;
+      border: 1px solid #A7F3D0;
+      padding: 0.1rem 0.5rem;
       border-radius: 4px;
       white-space: nowrap;
+      z-index: 3;
     }
+
+    .gauge-ticks {
+      position: relative;
+      height: 18px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gauge-ticks span {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+    }
+
+    .gauge-ticks span:first-child { left: 0; transform: none; }
+    .gauge-ticks span:last-child { left: 100%; transform: translateX(-100%); }
 
     .gauge-val {
       text-align: right;
@@ -480,42 +622,59 @@
     .ops-tools-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
+      gap: var(--space-5);
     }
 
     .tool-highlight-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-lg);
-      padding: 1.5rem 1.65rem;
+      padding: var(--space-6);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.15rem;
+      gap: var(--space-4);
+      transition: border-color var(--dur-fast) var(--ease-smooth), box-shadow var(--dur-fast) var(--ease-smooth);
+    }
+
+    .tool-highlight-card:hover {
+      border-color: #93B4E8;
+      box-shadow: 0 8px 22px rgba(20, 40, 160, 0.06);
     }
 
     .tool-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.5rem;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .tool-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.45rem;
     }
 
     .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 0.2rem 0.6rem;
+      padding: 0.22rem 0.62rem;
       border-radius: 5px;
       background: var(--bg-subtle);
       color: var(--brand-royal);
     }
 
     .tool-highlight-card h3 {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: var(--ink-primary);
-      margin-bottom: 0.45rem;
+      line-height: 1.3;
     }
 
     .tool-summary {
@@ -525,9 +684,9 @@
 
     .tool-actions {
       display: flex;
-      gap: 0.6rem;
+      gap: var(--space-2);
       flex-wrap: wrap;
-      padding-top: 0.9rem;
+      padding-top: var(--space-3);
       border-top: 1px solid #EEF2F7;
     }
 
@@ -537,7 +696,7 @@
     .social-grid {
       display: grid;
       grid-template-columns: 1.35fr 0.65fr;
-      gap: 1.35rem;
+      gap: var(--space-5);
       align-items: stretch;
     }
 
@@ -545,15 +704,16 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-lg);
-      padding: 1.65rem 1.8rem;
+      padding: var(--space-6) var(--space-8);
+      box-shadow: 0 4px 16px rgba(11, 21, 40, 0.03);
     }
 
     .chart-card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.35rem;
+      gap: var(--space-4);
+      margin-bottom: var(--space-5);
       flex-wrap: wrap;
     }
 
@@ -565,10 +725,11 @@
 
     .legend-inline {
       display: flex;
-      gap: 1rem;
+      gap: var(--space-4);
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--ink-muted);
+      flex-wrap: wrap;
     }
 
     .legend-dot {
@@ -579,8 +740,53 @@
       margin-right: 0.35rem;
     }
 
+    /* 2026 Channel Mix Stacked Bar */
+    .share-mix-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+      margin-bottom: var(--space-5);
+    }
+
+    .share-mix-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      flex-wrap: wrap;
+    }
+
+    .share-mix-track {
+      height: 12px;
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+      background: var(--bg-surface);
+    }
+
+    .share-seg-threads { width: 81.4%; background: var(--brand-royal); }
+    .share-seg-fb { width: 17.1%; background: var(--accent-sky); }
+    .share-seg-ig { width: 1.5%; background: #94A3B8; }
+
+    .share-mix-labels {
+      display: flex;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      margin-top: var(--space-2);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
     .social-row {
-      padding: 1rem 0;
+      padding: var(--space-4) 0;
       border-top: 1px solid #EEF2F7;
     }
 
@@ -590,8 +796,8 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 0.75rem;
-      margin-bottom: 0.65rem;
+      gap: var(--space-3);
+      margin-bottom: var(--space-2);
       flex-wrap: wrap;
     }
 
@@ -617,7 +823,7 @@
     .hbar-group {
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.42rem;
     }
 
     .hbar-line {
@@ -636,40 +842,56 @@
       overflow: hidden;
     }
 
-    .hbar-fill-25 { height: 100%; background: #94A3B8; border-radius: 99px; }
-    .hbar-fill-26 { height: 100%; background: var(--brand-royal); border-radius: 99px; }
+    .hbar-fill-25,
+    .hbar-fill-26 {
+      height: 100%;
+      border-radius: 99px;
+      width: 0;
+      transition: width var(--dur-chart) var(--ease-smooth);
+    }
+
+    .hbar-fill-25 { background: #94A3B8; }
+    .hbar-fill-26 { background: var(--brand-royal); }
+
+    .chart-card.is-visible .hbar-fill-25,
+    .chart-card.is-visible .hbar-fill-26 {
+      width: var(--bar-w);
+    }
 
     .hbar-val { text-align: right; font-weight: 800; color: var(--ink-primary); }
 
+    /* LINE@ Dark Panel */
     .line-panel {
       background: var(--bg-navy);
       color: #FFFFFF;
       border-radius: var(--radius-lg);
-      padding: 1.75rem;
+      padding: var(--space-6);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.25rem;
+      gap: var(--space-4);
     }
 
     .line-tag {
-      display: inline-block;
-      padding: 0.22rem 0.65rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.65rem;
       border-radius: 5px;
       background: rgba(16, 185, 129, 0.2);
-      color: #34D399;
+      color: #6EE7B7;
       font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 0.65rem;
+      margin-bottom: var(--space-3);
     }
 
-    .line-panel h3 { font-size: 1.15rem; font-weight: 800; }
+    .line-panel h3 { font-size: 1.12rem; font-weight: 800; }
 
     .line-stat-big {
-      font-size: 2.9rem;
+      font-size: 2.85rem;
       font-weight: 800;
       line-height: 1.05;
-      margin: 0.55rem 0;
+      margin: 0.45rem 0 var(--space-3);
       font-variant-numeric: tabular-nums;
     }
 
@@ -681,47 +903,116 @@
     }
 
     .line-panel p {
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: #CBD5E1;
+    }
+
+    .line-conversion-callout {
+      background: var(--bg-navy-elevated);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .line-conversion-label {
+      font-size: 0.82rem;
+      color: #BAE6FD;
+      font-weight: 600;
+    }
+
+    .line-conversion-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .line-kv {
       border-top: 1px solid rgba(255, 255, 255, 0.14);
-      padding-top: 1rem;
+      padding-top: var(--space-4);
       display: flex;
       flex-direction: column;
       gap: 0.55rem;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: #E2E8F0;
       font-variant-numeric: tabular-nums;
     }
 
     .line-kv div { display: flex; justify-content: space-between; gap: 0.5rem; }
-    .line-kv strong { color: #38BDF8; }
+    .line-kv strong { color: #7DD3FC; }
 
     /* ===========================
-       SECTION 3: CAMPAIGN VISUAL HIGHLIGHTS
+       SECTION 3: CAMPAIGN VISUALS + TABBED VIEW
        =========================== */
     .campaign-visual-grid {
       display: grid;
       grid-template-columns: 1.35fr 0.65fr;
-      gap: 1.35rem;
+      gap: var(--space-5);
       align-items: stretch;
     }
+
+    .view-tabs {
+      display: inline-flex;
+      background: var(--bg-page);
+      border: 1px solid var(--border-line);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .view-tab-btn {
+      padding: 0.36rem 0.78rem;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-smooth), color var(--dur-fast) var(--ease-smooth);
+    }
+
+    .view-tab-btn.active {
+      background: var(--bg-surface);
+      color: var(--brand-royal);
+      box-shadow: 0 1px 4px rgba(11, 21, 40, 0.08);
+    }
+
+    .view-panel[hidden] { display: none; }
 
     .rank-list {
       display: flex;
       flex-direction: column;
-      gap: 0.78rem;
+      gap: 0.48rem;
     }
 
-    .rank-row {
+    .rank-row-btn {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 8px;
+      padding: 0.34rem 0.45rem;
       display: grid;
-      grid-template-columns: 175px 1fr 76px;
+      grid-template-columns: 185px 1fr 78px;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.75rem;
+      font-family: inherit;
       font-size: 0.86rem;
+      text-align: left;
+      cursor: pointer;
       font-variant-numeric: tabular-nums;
+      transition: background-color var(--dur-fast) var(--ease-smooth), border-color var(--dur-fast) var(--ease-smooth);
+    }
+
+    .rank-row-btn:hover {
+      background: var(--bg-subtle);
+      border-color: #CBDDF7;
     }
 
     .rank-name {
@@ -740,22 +1031,26 @@
     }
 
     .rank-track {
-      height: 16px;
+      height: 15px;
       background: #EEF2F7;
       border-radius: 6px;
       overflow: hidden;
     }
 
-    .rank-bar-26 {
-      height: 100%;
-      background: linear-gradient(90deg, #1428A0 0%, #0284C7 100%);
-      border-radius: 6px;
-    }
-
+    .rank-bar-26,
     .rank-bar-25 {
       height: 100%;
-      background: #94A3B8;
       border-radius: 6px;
+      width: 0;
+      transition: width var(--dur-chart) var(--ease-smooth);
+    }
+
+    .rank-bar-26 { background: linear-gradient(90deg, var(--brand-royal) 0%, var(--accent-sky) 100%); }
+    .rank-bar-25 { background: #94A3B8; }
+
+    .chart-card.is-visible .rank-bar-26,
+    .chart-card.is-visible .rank-bar-25 {
+      width: var(--bar-w);
     }
 
     .rank-num {
@@ -764,17 +1059,107 @@
       color: var(--ink-primary);
     }
 
+    .rank-hint {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: var(--space-3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    /* Tab 2: Yearly Column Comparison */
+    .yoy-compare-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-5);
+      align-items: end;
+      padding: var(--space-4) 0 var(--space-2);
+    }
+
+    .yoy-col-stage {
+      height: 220px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: var(--space-8);
+      padding: var(--space-4) var(--space-4) 0;
+      background: var(--bg-page);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+    }
+
+    .yoy-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      width: 96px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .yoy-bar-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .yoy-bar-rect {
+      width: 56px;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .yoy-bar-rect.y25 { height: 52%; background: #94A3B8; }
+    .yoy-bar-rect.y26 { height: 88%; background: linear-gradient(180deg, var(--accent-sky) 0%, var(--brand-royal) 100%); }
+
+    .yoy-bar-lbl {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding-bottom: var(--space-3);
+    }
+
+    .yoy-summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .yoy-summary-item {
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid var(--border-line);
+    }
+
+    .yoy-summary-item strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+      margin-bottom: 0.15rem;
+    }
+
+    .yoy-summary-item span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
     .highlight-stack {
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: var(--space-4);
     }
 
     .hl-box {
       background: var(--bg-surface);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-md);
-      padding: 1.15rem 1.25rem;
+      padding: var(--space-5);
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -788,46 +1173,83 @@
     }
 
     .hl-label {
-      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--accent-sky);
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.28rem;
     }
 
     .hl-box.dark .hl-label { color: #93C5FD; }
 
     .hl-val {
-      font-size: 1.45rem;
+      font-size: 1.42rem;
       font-weight: 800;
       color: var(--ink-primary);
       font-variant-numeric: tabular-nums;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.25rem;
     }
 
     .hl-box.dark .hl-val { color: #FFFFFF; }
 
     .hl-sub {
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       color: var(--ink-muted);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .hl-box.dark .hl-sub { color: #CBD5E1; }
 
     /* ===========================
-       SECTION 4: PORTFOLIO GALLERY (BOTTOM)
+       SECTION 4: 2027 OUTLOOK
+       =========================== */
+    .outlook-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
+    }
+
+    .outlook-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-4);
+      box-shadow: 0 4px 14px rgba(11, 21, 40, 0.03);
+    }
+
+    .outlook-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .outlook-card p {
+      font-size: 0.89rem;
+      color: var(--ink-body);
+      line-height: 1.62;
+    }
+
+    /* ===========================
+       SECTION 5: PORTFOLIO GALLERY
        =========================== */
     .portfolio-section {
-      padding: 4rem 0 4.5rem;
-      background: #FFFFFF;
+      padding: var(--space-12) 0 var(--space-12);
+      background: var(--bg-surface);
     }
 
     .toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
       flex-wrap: wrap;
     }
 
@@ -838,7 +1260,7 @@
     }
 
     .filter-btn {
-      padding: 0.45rem 0.9rem;
+      padding: 0.48rem 0.92rem;
       border-radius: 7px;
       border: 1px solid var(--border-line);
       background: var(--bg-page);
@@ -847,17 +1269,17 @@
       font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color var(--dur-fast) var(--ease-smooth), border-color var(--dur-fast) var(--ease-smooth), color var(--dur-fast) var(--ease-smooth);
     }
 
     .filter-btn:hover { border-color: var(--brand-royal); color: var(--brand-royal); }
     .filter-btn.active { background: var(--brand-royal); border-color: var(--brand-royal); color: #FFFFFF; }
 
     .sort-select {
-      padding: 0.45rem 0.8rem;
+      padding: 0.48rem 0.85rem;
       border-radius: 7px;
       border: 1px solid var(--border-strong);
-      background: #FFFFFF;
+      background: var(--bg-surface);
       color: var(--ink-primary);
       font-family: inherit;
       font-size: 0.85rem;
@@ -868,30 +1290,30 @@
     .portfolio-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.15rem;
+      gap: var(--space-5);
     }
 
     .work-card {
       background: var(--bg-page);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-md);
-      padding: 1.25rem;
+      padding: var(--space-5);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.95rem;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      gap: var(--space-4);
+      transition: border-color var(--dur-fast) var(--ease-smooth), box-shadow var(--dur-fast) var(--ease-smooth), background-color var(--dur-fast) var(--ease-smooth);
     }
 
     .work-card:hover {
       border-color: #93B4E8;
       box-shadow: 0 8px 22px rgba(20, 40, 160, 0.06);
-      background: #FFFFFF;
+      background: var(--bg-surface);
     }
 
     .work-card.featured {
       border-color: #93C5FD;
-      background: #FFFFFF;
+      background: var(--bg-surface);
     }
 
     .work-card[hidden] { display: none; }
@@ -900,8 +1322,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.45rem;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
     }
 
     .work-date {
@@ -914,7 +1336,7 @@
     .work-badge {
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 0.15rem 0.5rem;
+      padding: 0.16rem 0.52rem;
       border-radius: 4px;
       background: var(--bg-subtle);
       color: var(--ink-body);
@@ -935,13 +1357,13 @@
       font-weight: 800;
       color: var(--ink-primary);
       margin-bottom: 0.4rem;
-      line-height: 1.3;
+      line-height: 1.32;
     }
 
     .work-one-liner {
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       color: var(--ink-body);
-      line-height: 1.55;
+      line-height: 1.56;
     }
 
     .work-stats {
@@ -956,7 +1378,7 @@
       font-weight: 700;
       padding: 0.22rem 0.55rem;
       border-radius: 5px;
-      background: #FFFFFF;
+      background: var(--bg-surface);
       border: 1px solid var(--border-line);
       color: var(--ink-primary);
     }
@@ -966,8 +1388,8 @@
     .work-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
-      padding-top: 0.75rem;
+      gap: var(--space-2);
+      padding-top: var(--space-3);
       border-top: 1px solid var(--border-line);
     }
 
@@ -975,14 +1397,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.46rem 0.55rem;
-      border-radius: 6px;
+      gap: 0.32rem;
+      padding: 0.48rem 0.55rem;
+      border-radius: var(--radius-sm);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       font-weight: 700;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: all 0.15s ease;
+      transition: background-color var(--dur-fast) var(--ease-smooth), border-color var(--dur-fast) var(--ease-smooth), color var(--dur-fast) var(--ease-smooth);
       text-align: center;
     }
 
@@ -997,7 +1420,7 @@
     }
 
     .btn-ext {
-      background: #FFFFFF;
+      background: var(--bg-surface);
       border-color: var(--border-strong);
       color: var(--ink-primary);
     }
@@ -1012,12 +1435,12 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(11, 21, 40, 0.72);
+      background: rgba(11, 21, 40, 0.74);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 1.25rem;
+      padding: var(--space-5);
     }
 
     .modal-backdrop.open { display: flex; }
@@ -1025,7 +1448,7 @@
     .modal-box {
       width: min(1100px, 96vw);
       height: min(86vh, 820px);
-      background: #FFFFFF;
+      background: var(--bg-surface);
       border-radius: 14px;
       overflow: hidden;
       display: flex;
@@ -1034,13 +1457,18 @@
     }
 
     .modal-bar {
-      padding: 0.85rem 1.25rem;
+      padding: 0.85rem var(--space-5);
       background: var(--bg-navy);
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: var(--space-4);
+    }
+
+    .modal-bar :focus-visible {
+      outline: 2px solid #93C5FD;
+      outline-offset: 2px;
     }
 
     .modal-title-wrap {
@@ -1073,18 +1501,23 @@
     }
 
     .modal-open-btn {
-      padding: 0.42rem 0.85rem;
-      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.44rem 0.85rem;
+      border-radius: var(--radius-sm);
       background: var(--accent-sky);
       color: #FFFFFF;
       font-size: 0.82rem;
       font-weight: 700;
     }
 
+    .modal-open-btn:hover { background: #0369A1; }
+
     .modal-close-btn {
-      padding: 0.42rem 0.8rem;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.44rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       background: transparent;
       color: #FFFFFF;
       font-family: inherit;
@@ -1108,7 +1541,7 @@
     }
 
     .site-footer {
-      padding: 2rem 0;
+      padding: var(--space-8) 0;
       text-align: center;
       font-size: 0.85rem;
       color: var(--ink-muted);
@@ -1116,12 +1549,28 @@
       background: var(--bg-page);
     }
 
+    /* Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      .gauge-bar.y2025 { width: 84.9% !important; }
+      .gauge-bar.y2026 { width: 90.8% !important; }
+      .hbar-fill-25, .hbar-fill-26, .rank-bar-26, .rank-bar-25 {
+        width: var(--bar-w) !important;
+      }
+    }
+
     @media (max-width: 960px) {
       .hero-top,
       .hero-kpi-grid,
       .social-grid,
       .campaign-visual-grid,
-      .ops-tools-grid {
+      .ops-tools-grid,
+      .outlook-grid,
+      .yoy-compare-wrap {
         grid-template-columns: 1fr;
       }
       .portfolio-grid {
@@ -1130,21 +1579,15 @@
     }
 
     @media (max-width: 768px) {
-      section[id] {
-        scroll-margin-top: 108px;
-      }
+      section[id] { scroll-margin-top: 108px; }
       .header-inner {
-        padding: 0.65rem 1rem 0.55rem;
+        padding: 0.65rem var(--space-4) 0.55rem;
         flex-direction: column;
         align-items: stretch;
         gap: 0.45rem;
       }
-      .brand-id {
-        font-size: 0.92rem;
-      }
-      .nav-wrap {
-        width: 100%;
-      }
+      .brand-id { font-size: 0.92rem; }
+      .nav-wrap { width: 100%; }
       .nav-links {
         width: 100%;
         flex-wrap: nowrap;
@@ -1160,31 +1603,30 @@
         font-size: 0.84rem;
         padding: 0.38rem 0.72rem;
       }
-      .btn-print {
-        display: none;
-      }
+      .btn-print { display: none; }
     }
 
     @media (max-width: 640px) {
-      .container { padding: 0 1rem; }
-      .hero { padding: 2rem 0 2.25rem; }
-      .hero-top { gap: 1.25rem; margin-bottom: 1.5rem; }
+      .container { padding: 0 var(--space-4); }
+      .hero { padding: var(--space-8) 0 var(--space-8); }
+      .hero-top { gap: var(--space-5); margin-bottom: var(--space-6); }
       .hero-cta-btns { flex-direction: column; }
       .hero-cta-btns .btn-primary,
       .hero-cta-btns .btn-secondary {
         width: 100%;
         min-height: 44px;
       }
-      .hero-kpi { padding: 1.15rem 1.2rem; }
-      .kpi-big { font-size: 2rem; }
+      .hero-kpi { padding: var(--space-5); }
+      .kpi-big { font-size: 2.05rem; }
 
-      .section { padding: 2.5rem 0; }
-      .section-head { margin-bottom: 1.25rem; }
+      .section { padding: var(--space-10) 0; }
+      .section-head { margin-bottom: var(--space-5); }
       .ops-visual-card,
       .chart-card,
       .line-panel,
-      .tool-highlight-card {
-        padding: 1.25rem 1.15rem;
+      .tool-highlight-card,
+      .outlook-card {
+        padding: var(--space-5) 1.15rem;
       }
       .ops-score-new { font-size: 2.15rem; }
       .ops-score-old { font-size: 1.3rem; }
@@ -1192,15 +1634,16 @@
       .gauge-row { grid-template-columns: 76px 1fr 56px; gap: 0.6rem; }
       .gauge-label { font-size: 0.8rem; }
       .gauge-val { font-size: 0.88rem; }
-      .threshold-label { transform: translateX(-72%); font-size: 0.7rem; }
+      .threshold-label { transform: translateX(-74%); font-size: 0.7rem; }
 
       .hbar-line { grid-template-columns: 38px 1fr 58px; gap: 0.5rem; font-size: 0.8rem; }
 
-      .rank-list { gap: 0.9rem; }
-      .rank-row {
+      .rank-list { gap: 0.55rem; }
+      .rank-row-btn {
         grid-template-columns: 1fr auto;
         grid-template-rows: auto auto;
         gap: 0.35rem 0.5rem;
+        padding: 0.4rem 0.35rem;
       }
       .rank-name {
         grid-column: 1 / 2;
@@ -1226,7 +1669,7 @@
         min-height: 44px;
       }
 
-      .portfolio-section { padding: 2.75rem 0 3.25rem; }
+      .portfolio-section { padding: var(--space-10) 0 var(--space-12); }
       .filter-tabs {
         width: 100%;
         flex-wrap: nowrap;
@@ -1235,10 +1678,10 @@
         scrollbar-width: none;
       }
       .filter-tabs::-webkit-scrollbar { display: none; }
-      .filter-btn { flex-shrink: 0; white-space: nowrap; }
+      .filter-btn { flex-shrink: 0; white-space: nowrap; min-height: 40px; }
       .sort-select { width: 100%; min-height: 42px; }
       .portfolio-grid { grid-template-columns: 1fr; }
-      .btn-mini { min-height: 42px; font-size: 0.84rem; }
+      .btn-mini { min-height: 44px; font-size: 0.84rem; }
 
       .modal-backdrop { padding: 0; }
       .modal-box {
@@ -1246,14 +1689,17 @@
         height: 100dvh;
         border-radius: 0;
       }
-      .modal-bar { padding: 0.75rem 1rem; }
+      .modal-bar { padding: 0.75rem var(--space-4); }
       .modal-open-btn,
-      .modal-close-btn { padding: 0.45rem 0.7rem; font-size: 0.8rem; }
+      .modal-close-btn { padding: 0.48rem 0.72rem; font-size: 0.8rem; min-height: 40px; }
     }
 
     @media print {
-      .site-header, .toolbar, .hero-cta-box, .work-actions, .tool-actions, .modal-backdrop { display: none !important; }
+      .site-header, .toolbar, .hero-cta-box, .work-actions, .tool-actions, .modal-backdrop, .view-tabs, .rank-hint { display: none !important; }
       .work-card[hidden] { display: flex !important; }
+      .gauge-bar.y2025 { width: 84.9% !important; }
+      .gauge-bar.y2026 { width: 90.8% !important; }
+      .hbar-fill-25, .hbar-fill-26, .rank-bar-26, .rank-bar-25 { width: var(--bar-w) !important; }
       body { background: #FFFFFF; }
     }
   </style>
@@ -1275,19 +1721,26 @@
           <a href="#outlook">四、2027 展望</a>
           <a href="#portfolio">專案作品列表</a>
         </nav>
-        <button type="button" class="btn-print" onclick="window.print()">列印 / 存 PDF</button>
+        <button type="button" class="btn-print" onclick="window.print()">
+          <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          列印 / 存 PDF
+        </button>
       </div>
     </div>
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
   </header>
 
   <main>
-    <!-- Hero: Executive At-a-Glance Highlights -->
+    <!-- Hero: Executive At-a-Glance Scoreboard -->
     <section class="hero" id="overview">
       <div class="container">
         <div class="hero-top">
           <div>
             <div class="role-strip">
-              <span class="role-pill">2025 – 2026 雙年度成果報告</span>
+              <span class="role-pill">
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                2025 – 2026 雙年度成果報告
+              </span>
             </div>
             <h1>2025–2026 微風南山工作成效彙整</h1>
             <p class="hero-lead">
@@ -1308,7 +1761,12 @@
         <div class="hero-kpi-grid">
           <div class="hero-kpi">
             <div class="kpi-top">
-              <span class="kpi-tag">一、門市店務稽核成績</span>
+              <div class="kpi-label-wrap">
+                <span class="kpi-icon-badge emerald" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+                <span class="kpi-tag">一、門市店務稽核成績</span>
+              </div>
               <span class="delta-pill">提升 +5.9 分</span>
             </div>
             <div class="kpi-big">90.8<small>分</small></div>
@@ -1320,7 +1778,12 @@
 
           <div class="hero-kpi">
             <div class="kpi-top">
-              <span class="kpi-tag">二、2026 全社群總瀏覽</span>
+              <div class="kpi-label-wrap">
+                <span class="kpi-icon-badge sky" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </span>
+                <span class="kpi-tag">二、2026 全社群總瀏覽</span>
+              </div>
               <span class="delta-pill">年增 +57.5%</span>
             </div>
             <div class="kpi-big">396.8<small>萬次</small></div>
@@ -1332,7 +1795,12 @@
 
           <div class="hero-kpi">
             <div class="kpi-top">
-              <span class="kpi-tag">三、自製活動年度參與</span>
+              <div class="kpi-label-wrap">
+                <span class="kpi-icon-badge" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <span class="kpi-tag">三、自製活動年度參與</span>
+              </div>
               <span class="delta-pill">年增 +68.4%</span>
             </div>
             <div class="kpi-big">3,239<small>人次</small></div>
@@ -1345,7 +1813,7 @@
       </div>
     </section>
 
-    <!-- Section 1: Store Operations (Visual Gauge First) -->
+    <!-- Section 1: Store Operations (Executive Bullet Chart) -->
     <section class="section" id="operations">
       <div class="container">
         <div class="section-head">
@@ -1361,7 +1829,7 @@
               <div style="font-size: 0.85rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 0.25rem;">年度門市店務成績變化</div>
               <div class="ops-score-headline">
                 <span class="ops-score-old">2025：84.9 分</span>
-                <span style="color: var(--accent-emerald); font-weight: 800;">→</span>
+                <span style="color: var(--accent-emerald); font-weight: 800;" aria-hidden="true">→</span>
                 <span class="ops-score-new">2026：90.8 分</span>
                 <span class="delta-pill">+5.9 分</span>
               </div>
@@ -1371,10 +1839,16 @@
             </div>
           </div>
 
-          <div class="gauge-block" style="padding-top: 1.2rem;">
+          <div class="bullet-legend" aria-hidden="true">
+            <span class="bullet-legend-item"><i class="bullet-swatch" style="background:#E8EEF6;"></i>0–75 基礎區</span>
+            <span class="bullet-legend-item"><i class="bullet-swatch" style="background:#DCE7F5;"></i>75–90 達標區</span>
+            <span class="bullet-legend-item"><i class="bullet-swatch" style="background:#D1FAE5;"></i>90–100 優等區</span>
+          </div>
+
+          <div class="gauge-block" data-animate="bars">
             <div class="gauge-row">
               <span class="gauge-label">2025 年成績</span>
-              <div class="gauge-track">
+              <div class="gauge-track" role="img" aria-label="2025 年店務成績 84.9 分，90 分為優等門檻">
                 <div class="threshold-label">90 分優等線</div>
                 <div class="threshold-marker"></div>
                 <div class="gauge-bar y2025"></div>
@@ -1384,11 +1858,23 @@
 
             <div class="gauge-row">
               <span class="gauge-label">2026 年成績</span>
-              <div class="gauge-track">
+              <div class="gauge-track" role="img" aria-label="2026 年店務成績 90.8 分，跨越 90 分優等線">
                 <div class="threshold-marker"></div>
                 <div class="gauge-bar y2026"></div>
               </div>
               <span class="gauge-val" style="color: var(--brand-royal);">90.8 分</span>
+            </div>
+
+            <div class="gauge-row" aria-hidden="true">
+              <span></span>
+              <div class="gauge-ticks">
+                <span>0</span>
+                <span style="left:60%;">60</span>
+                <span style="left:75%;">75</span>
+                <span style="left:90%; color:var(--accent-emerald); font-weight:800;">90</span>
+                <span>100</span>
+              </div>
+              <span></span>
             </div>
           </div>
         </div>
@@ -1397,34 +1883,56 @@
           <article class="tool-highlight-card">
             <div>
               <div class="tool-head">
-                <span class="tool-badge">營運檢核工具 01</span>
+                <span class="tool-badge">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  營運檢核工具 01
+                </span>
                 <span style="font-size: 0.8rem; color: var(--accent-emerald); font-weight: 700;">主管每日檢核 ＆ 新人上手</span>
               </div>
-              <h3>微風南山稽核系統</h3>
+              <div class="tool-title-row">
+                <h3>微風南山稽核系統</h3>
+              </div>
               <p class="tool-summary">
                 主要針對新人夥伴設計，協助快速熟悉門市區域與重點檢核項目，並提供主管每日巡檢追蹤使用。
               </p>
             </div>
             <div class="tool-actions">
-              <button type="button" class="btn-primary" data-preview-url="https://andyhhsu.github.io/breeze-audit-/" data-preview-title="微風南山稽核系統">頁內預覽</button>
-              <a class="btn-secondary" href="https://andyhhsu.github.io/breeze-audit-/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
+              <button type="button" class="btn-primary" data-preview-url="https://andyhhsu.github.io/breeze-audit-/" data-preview-title="微風南山稽核系統">
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                頁內預覽
+              </button>
+              <a class="btn-secondary" href="https://andyhhsu.github.io/breeze-audit-/" target="_blank" rel="noopener noreferrer">
+                開啟網頁
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="tool-highlight-card">
             <div>
               <div class="tool-head">
-                <span class="tool-badge">教育訓練工具 02</span>
+                <span class="tool-badge">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  教育訓練工具 02
+                </span>
                 <span style="font-size: 0.8rem; color: var(--accent-sky); font-weight: 700;">11 月底開發・預計 12 月試跑</span>
               </div>
-              <h3>SES 門市知識庫｜活動規範與售價測驗平台</h3>
+              <div class="tool-title-row">
+                <h3>SES 門市知識庫｜活動規範與售價測驗平台</h3>
+              </div>
               <p class="tool-summary">
                 11 月底開發完成，預計 12 月先於微風南山試跑。依全台統一公告與售價規範建置互動測驗，協助同仁減輕背誦負擔，後續亦可複製至其他門市使用。
               </p>
             </div>
             <div class="tool-actions">
-              <button type="button" class="btn-primary" data-preview-url="https://andyhhsu.github.io/samsung-audit-trainer/" data-preview-title="SES 門市知識庫｜活動規範與售價測驗平台">頁內預覽</button>
-              <a class="btn-secondary" href="https://andyhhsu.github.io/samsung-audit-trainer/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
+              <button type="button" class="btn-primary" data-preview-url="https://andyhhsu.github.io/samsung-audit-trainer/" data-preview-title="SES 門市知識庫｜活動規範與售價測驗平台">
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                頁內預覽
+              </button>
+              <a class="btn-secondary" href="https://andyhhsu.github.io/samsung-audit-trainer/" target="_blank" rel="noopener noreferrer">
+                開啟網頁
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
             </div>
           </article>
         </div>
@@ -1442,12 +1950,30 @@
         </div>
 
         <div class="social-grid">
-          <div class="chart-card">
+          <div class="chart-card" data-animate="bars">
             <div class="chart-card-head">
               <h3>三大平台年度瀏覽量對比</h3>
               <div class="legend-inline">
                 <span><i class="legend-dot" style="background:#94A3B8;"></i>2025 年</span>
                 <span><i class="legend-dot" style="background:#1428A0;"></i>2026 年</span>
+              </div>
+            </div>
+
+            <!-- 2026 Channel Share Strip -->
+            <div class="share-mix-box">
+              <div class="share-mix-head">
+                <span>2026 年度總瀏覽結構佔比</span>
+                <span style="color:var(--brand-royal); font-variant-numeric:tabular-nums;">合計 396.8 萬次</span>
+              </div>
+              <div class="share-mix-track" role="img" aria-label="2026 年度總瀏覽結構：Threads 佔 81.4%、Facebook 佔 17.1%、Instagram 佔 1.5%">
+                <div class="share-seg-threads" title="Threads 81.4%"></div>
+                <div class="share-seg-fb" title="Facebook 17.1%"></div>
+                <div class="share-seg-ig" title="Instagram 1.5%"></div>
+              </div>
+              <div class="share-mix-labels">
+                <span><i class="legend-dot" style="background:var(--brand-royal);"></i>Threads 81.4%</span>
+                <span><i class="legend-dot" style="background:var(--accent-sky);"></i>Facebook 17.1%</span>
+                <span><i class="legend-dot" style="background:#94A3B8;"></i>Instagram 1.5%</span>
               </div>
             </div>
 
@@ -1459,12 +1985,12 @@
               <div class="hbar-group">
                 <div class="hbar-line">
                   <span style="color:var(--ink-muted); font-weight:600;">2025</span>
-                  <div class="hbar-track"><div class="hbar-fill-25" style="width:43.3%;"></div></div>
+                  <div class="hbar-track"><div class="hbar-fill-25" style="--bar-w:43.3%;"></div></div>
                   <span class="hbar-val">140 萬</span>
                 </div>
                 <div class="hbar-line">
                   <span style="color:var(--brand-royal); font-weight:700;">2026</span>
-                  <div class="hbar-track"><div class="hbar-fill-26" style="width:100%;"></div></div>
+                  <div class="hbar-track"><div class="hbar-fill-26" style="--bar-w:100%;"></div></div>
                   <span class="hbar-val" style="color:var(--brand-royal);">323 萬</span>
                 </div>
               </div>
@@ -1478,12 +2004,12 @@
               <div class="hbar-group">
                 <div class="hbar-line">
                   <span style="color:var(--ink-muted); font-weight:600;">2025</span>
-                  <div class="hbar-track"><div class="hbar-fill-25" style="width:13%;"></div></div>
+                  <div class="hbar-track"><div class="hbar-fill-25" style="--bar-w:13%;"></div></div>
                   <span class="hbar-val">42 萬</span>
                 </div>
                 <div class="hbar-line">
                   <span style="color:var(--brand-royal); font-weight:700;">2026</span>
-                  <div class="hbar-track"><div class="hbar-fill-26" style="width:21.1%;"></div></div>
+                  <div class="hbar-track"><div class="hbar-fill-26" style="--bar-w:21.1%;"></div></div>
                   <span class="hbar-val" style="color:var(--brand-royal);">68 萬</span>
                 </div>
               </div>
@@ -1497,12 +2023,12 @@
               <div class="hbar-group">
                 <div class="hbar-line">
                   <span style="color:var(--ink-muted); font-weight:600;">2025</span>
-                  <div class="hbar-track"><div class="hbar-fill-25" style="width:21.7%;"></div></div>
+                  <div class="hbar-track"><div class="hbar-fill-25" style="--bar-w:21.7%;"></div></div>
                   <span class="hbar-val">70 萬</span>
                 </div>
                 <div class="hbar-line">
                   <span style="color:var(--brand-royal); font-weight:700;">2026</span>
-                  <div class="hbar-track"><div class="hbar-fill-26" style="width:2.6%;"></div></div>
+                  <div class="hbar-track"><div class="hbar-fill-26" style="--bar-w:2.6%;"></div></div>
                   <span class="hbar-val">5.8 萬</span>
                 </div>
               </div>
@@ -1511,14 +2037,22 @@
 
           <aside class="line-panel">
             <div>
-              <span class="line-tag">熟客經營與會員累積</span>
+              <span class="line-tag">
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                熟客經營與會員累積
+              </span>
               <h3>LINE@ 官方帳號好友數</h3>
               <div class="line-stat-big">8,778<small>人</small></div>
               <p>透過活動網頁的領券與門市兌換流程，將社群瀏覽人潮逐步累積為可持續互動的 LINE@ 好友名單，並透過線上諮詢服務穩定轉化為門市購買。</p>
             </div>
+
+            <div class="line-conversion-callout">
+              <span class="line-conversion-label">LINE 諮詢後購買</span>
+              <span class="line-conversion-val">每月約 10 位顧客</span>
+            </div>
+
             <div class="line-kv">
               <div><span>各平台總粉絲與好友</span><strong>34,427 人</strong></div>
-              <div><span>LINE 諮詢後購買</span><strong>每月約 10 位顧客</strong></div>
               <div><span>2025《轉轉 Galaxy》</span><strong>單月 +830 好友</strong></div>
               <div><span>2026《揮汗有禮》</span><strong>單檔 1,032 人次</strong></div>
             </div>
@@ -1527,7 +2061,7 @@
       </div>
     </section>
 
-    <!-- Section 3: Campaign Performance Visual Ranking -->
+    <!-- Section 3: Campaign Performance Visual Ranking + Tabbed YoY View -->
     <section class="section" id="campaigns">
       <div class="container">
         <div class="section-head">
@@ -1539,82 +2073,134 @@
         </div>
 
         <div class="campaign-visual-grid">
-          <div class="chart-card">
+          <div class="chart-card" data-animate="bars">
             <div class="chart-card-head">
-              <h3>各檔自製活動參與人數排行</h3>
-              <div class="legend-inline">
-                <span><i class="legend-dot" style="background:#1428A0;"></i>2026 年度</span>
-                <span><i class="legend-dot" style="background:#94A3B8;"></i>2025 年度</span>
+              <h3>自製活動成效分析</h3>
+              <div class="view-tabs" role="tablist" aria-label="活動數據檢視模式">
+                <button type="button" class="view-tab-btn active" role="tab" aria-selected="true" aria-controls="panel-ranking" id="tab-ranking" data-view-target="panel-ranking">各檔參與排行</button>
+                <button type="button" class="view-tab-btn" role="tab" aria-selected="false" aria-controls="panel-yearly" id="tab-yearly" data-view-target="panel-yearly">2025 vs 2026 對比</button>
               </div>
             </div>
 
-            <div class="rank-list">
-              <div class="rank-row">
-                <div class="rank-name"><span>26.09</span>Galaxy 揮汗有禮</div>
-                <div class="rank-track"><div class="rank-bar-26" style="width: 100%;"></div></div>
-                <div class="rank-num" style="color:var(--brand-royal);">1,567 人</div>
+            <!-- Panel 1: Clickable 10 Campaign Ranking Bars -->
+            <div id="panel-ranking" class="view-panel" role="tabpanel" aria-labelledby="tab-ranking">
+              <div class="rank-list">
+                <button type="button" class="rank-row-btn" data-preview-url="https://andyhhsu.github.io/Galaxy-Sport/" data-preview-title="Galaxy 揮汗有禮">
+                  <div class="rank-name"><span>26.09</span>Galaxy 揮汗有禮</div>
+                  <div class="rank-track"><div class="rank-bar-26" style="--bar-w: 100%;"></div></div>
+                  <div class="rank-num" style="color:var(--brand-royal);">1,567 人</div>
+                </button>
+                <button type="button" class="rank-row-btn" data-preview-url="https://andyhhsu.github.io/breeze-galaxycup/" data-preview-title="Galaxy 星際杯 ＆ 星際杯 2.0">
+                  <div class="rank-name"><span>26.05</span>Galaxy 星際杯 ＆ 2.0</div>
+                  <div class="rank-track"><div class="rank-bar-26" style="--bar-w: 75.6%;"></div></div>
+                  <div class="rank-num" style="color:var(--brand-royal);">1,185 人</div>
+                </button>
+                <button type="button" class="rank-row-btn" data-preview-url="https://andyhhsu.github.io/breeze-Prize-Wheel/" data-preview-title="轉轉 Galaxy">
+                  <div class="rank-name"><span>25.08</span>轉轉 Galaxy</div>
+                  <div class="rank-track"><div class="rank-bar-25" style="--bar-w: 53%;"></div></div>
+                  <div class="rank-num">830 人</div>
+                </button>
+                <button type="button" class="rank-row-btn" data-preview-url="https://andyhhsu.github.io/Breeze-Scratch/" data-preview-title="Galaxy 馬上有禮">
+                  <div class="rank-name"><span>26.02</span>Galaxy 馬上有禮</div>
+                  <div class="rank-track"><div class="rank-bar-26" style="--bar-w: 31.1%;"></div></div>
+                  <div class="rank-num" style="color:var(--brand-royal);">487 人</div>
+                </button>
+                <button type="button" class="rank-row-btn" data-preview-url="https://andyhhsu.github.io/Breeze-Distance-Challenge/" data-preview-title="Galaxy 挑戰星距離">
+                  <div class="rank-name"><span>25.10</span>Galaxy 挑戰星距離</div>
+                  <div class="rank-track"><div class="rank-bar-25" style="--bar-w: 17.7%;"></div></div>
+                  <div class="rank-num">277 人</div>
+                </button>
+                <button type="button" class="rank-row-btn" data-preview-url="https://andyhhsu.github.io/breezesamsung-S25Edge-Challenge/" data-preview-title="S25 Edge 輕巧配重挑戰賽">
+                  <div class="rank-name"><span>25.06</span>S25 Edge 配重挑戰</div>
+                  <div class="rank-track"><div class="rank-bar-25" style="--bar-w: 8.7%;"></div></div>
+                  <div class="rank-num">137 人</div>
+                </button>
+                <button type="button" class="rank-row-btn" data-preview-url="https://andyhhsu.github.io/Galaxy-Archetype-Quiz/" data-preview-title="解鎖你的 Galaxy 原型人格">
+                  <div class="rank-name"><span>25.07</span>Galaxy 原型人格</div>
+                  <div class="rank-track"><div class="rank-bar-25" style="--bar-w: 7.4%;"></div></div>
+                  <div class="rank-num">116 人</div>
+                </button>
+                <button type="button" class="rank-row-btn" data-preview-url="https://andyhhsu.github.io/breeze-inboody/" data-preview-title="Galaxy 夏日燃脂挑戰">
+                  <div class="rank-name"><span>25.09</span>Galaxy 夏日燃脂</div>
+                  <div class="rank-track"><div class="rank-bar-25" style="--bar-w: 5.9%;"></div></div>
+                  <div class="rank-num">92 人</div>
+                </button>
+                <button type="button" class="rank-row-btn" data-preview-url="https://andyhhsu.github.io/Galaxy-Christmas-Challenge/" data-preview-title="Galaxy 聖誕新挑戰">
+                  <div class="rank-name"><span>25.12</span>Galaxy 聖誕新挑戰</div>
+                  <div class="rank-track"><div class="rank-bar-25" style="--bar-w: 5.4%;"></div></div>
+                  <div class="rank-num">84 人</div>
+                </button>
+                <button type="button" class="rank-row-btn" data-preview-url="https://andyhhsu.github.io/Galaxy-Monster/" data-preview-title="Galaxy 怪物">
+                  <div class="rank-name"><span>25.11</span>Galaxy 怪物</div>
+                  <div class="rank-track"><div class="rank-bar-25" style="--bar-w: 4.2%;"></div></div>
+                  <div class="rank-num">66 人</div>
+                </button>
               </div>
-              <div class="rank-row">
-                <div class="rank-name"><span>26.05</span>Galaxy 星際杯 ＆ 2.0</div>
-                <div class="rank-track"><div class="rank-bar-26" style="width: 75.6%;"></div></div>
-                <div class="rank-num" style="color:var(--brand-royal);">1,185 人</div>
+              <div class="rank-hint">
+                <span>點擊任一活動列可直接預覽實機畫面</span>
+                <div class="legend-inline">
+                  <span><i class="legend-dot" style="background:#1428A0;"></i>2026 年度</span>
+                  <span><i class="legend-dot" style="background:#94A3B8;"></i>2025 年度</span>
+                </div>
               </div>
-              <div class="rank-row">
-                <div class="rank-name"><span>25.08</span>轉轉 Galaxy</div>
-                <div class="rank-track"><div class="rank-bar-25" style="width: 53%;"></div></div>
-                <div class="rank-num">830 人</div>
-              </div>
-              <div class="rank-row">
-                <div class="rank-name"><span>26.02</span>Galaxy 馬上有禮</div>
-                <div class="rank-track"><div class="rank-bar-26" style="width: 31.1%;"></div></div>
-                <div class="rank-num" style="color:var(--brand-royal);">487 人</div>
-              </div>
-              <div class="rank-row">
-                <div class="rank-name"><span>25.10</span>Galaxy 挑戰星距離</div>
-                <div class="rank-track"><div class="rank-bar-25" style="width: 17.7%;"></div></div>
-                <div class="rank-num">277 人</div>
-              </div>
-              <div class="rank-row">
-                <div class="rank-name"><span>25.06</span>S25 Edge 配重挑戰</div>
-                <div class="rank-track"><div class="rank-bar-25" style="width: 8.7%;"></div></div>
-                <div class="rank-num">137 人</div>
-              </div>
-              <div class="rank-row">
-                <div class="rank-name"><span>25.07</span>Galaxy 原型人格</div>
-                <div class="rank-track"><div class="rank-bar-25" style="width: 7.4%;"></div></div>
-                <div class="rank-num">116 人</div>
-              </div>
-              <div class="rank-row">
-                <div class="rank-name"><span>25.09</span>Galaxy 夏日燃脂</div>
-                <div class="rank-track"><div class="rank-bar-25" style="width: 5.9%;"></div></div>
-                <div class="rank-num">92 人</div>
-              </div>
-              <div class="rank-row">
-                <div class="rank-name"><span>25.12</span>Galaxy 聖誕新挑戰</div>
-                <div class="rank-track"><div class="rank-bar-25" style="width: 5.4%;"></div></div>
-                <div class="rank-num">84 人</div>
-              </div>
-              <div class="rank-row">
-                <div class="rank-name"><span>25.11</span>Galaxy 怪物</div>
-                <div class="rank-track"><div class="rank-bar-25" style="width: 4.2%;"></div></div>
-                <div class="rank-num">66 人</div>
+            </div>
+
+            <!-- Panel 2: 2025 vs 2026 Yearly Volume Comparison -->
+            <div id="panel-yearly" class="view-panel" role="tabpanel" aria-labelledby="tab-yearly" hidden>
+              <div class="yoy-compare-wrap">
+                <div class="yoy-col-stage" role="img" aria-label="2025 年 1,923 人對比 2026 年 3,239 人，年增 68.4%">
+                  <div class="yoy-bar-col">
+                    <span class="yoy-bar-val">1,923 人</span>
+                    <div class="yoy-bar-rect y25"></div>
+                    <span class="yoy-bar-lbl">2025 年度</span>
+                  </div>
+                  <div class="yoy-bar-col">
+                    <span class="yoy-bar-val" style="color:var(--brand-royal);">3,239 人</span>
+                    <div class="yoy-bar-rect y26"></div>
+                    <span class="yoy-bar-lbl" style="color:var(--brand-royal);">2026 年度</span>
+                  </div>
+                </div>
+
+                <div class="yoy-summary-list">
+                  <div class="yoy-summary-item">
+                    <strong>年度參與淨增 +1,316 人次</strong>
+                    <span>成長率 +68.4%，兩年累計達 5,162 人次。</span>
+                  </div>
+                  <div class="yoy-summary-item">
+                    <strong>單檔最高參與翻倍成長</strong>
+                    <span>由 2025 年《轉轉 Galaxy》830 人提升至 2026 年《揮汗有禮》1,567 人。</span>
+                  </div>
+                  <div class="yoy-summary-item">
+                    <strong>活動集中度與轉換提升</strong>
+                    <span>2026 三檔主力自製網頁即創造 3,239 人到店體驗並帶動手錶銷售提升約 10%。</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
           <div class="highlight-stack">
             <div class="hl-box dark">
-              <div class="hl-label">年度參與人數成長</div>
+              <div class="hl-label">
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                年度參與人數成長
+              </div>
               <div class="hl-val">1,923 → 3,239 人</div>
               <div class="hl-sub">2026 三檔自製活動合計達 3,239 人，較前一年淨增 1,316 人次，成長 68.4%。</div>
             </div>
             <div class="hl-box">
-              <div class="hl-label">最高線上互動紀錄</div>
+              <div class="hl-label">
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>
+                最高線上互動紀錄
+              </div>
               <div class="hl-val">60,439 次遊玩</div>
               <div class="hl-sub">2025《S25 Edge 輕巧配重挑戰賽》吸引 2,332 名新客參與並帶動門市兌換。</div>
             </div>
             <div class="hl-box">
-              <div class="hl-label">體驗帶動銷售轉換</div>
+              <div class="hl-label">
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><polyline points="12 9 12 12 13.5 13.5"/><path d="M16.51 17.35l-.35 3.83a2 2 0 0 1-2 1.82H9.83a2 2 0 0 1-2-1.82l-.35-3.83m.01-10.7l.35-3.83A2 2 0 0 1 9.83 1h4.35a2 2 0 0 1 2 1.82l.35 3.83"/></svg>
+                體驗帶動銷售轉換
+              </div>
               <div class="hl-val">手錶銷售提升約 10%</div>
               <div class="hl-sub">2026《Galaxy 揮汗有禮》累積 1,567 人參與，發放 1,188 張配件 9 折券，實際使用率約 1%。</div>
             </div>
@@ -1633,14 +2219,17 @@
           </div>
         </div>
 
-        <div class="hero-kpi-grid">
-          <div class="hero-kpi">
+        <div class="outlook-grid">
+          <div class="outlook-card">
             <div>
-              <div class="kpi-top" style="margin-bottom:0.55rem;">
-                <span class="tool-badge">方向 01｜活動模板化</span>
+              <div class="kpi-top" style="margin-bottom:0.65rem;">
+                <span class="tool-badge">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                  方向 01｜活動模板化
+                </span>
               </div>
-              <h3 style="font-size:1.12rem; font-weight:800; color:var(--ink-primary); margin-bottom:0.45rem;">建立標準互動模板，縮短上線時程</h3>
-              <p style="font-size:0.88rem; color:var(--ink-body); line-height:1.6;">
+              <h3>建立標準互動模板，縮短上線時程</h3>
+              <p>
                 將刮刮樂、轉盤、心理測驗與體驗挑戰整理為標準化模板，未來配合新機上市或節慶檔期時，可更快速調整視覺與文案上線。
               </p>
             </div>
@@ -1649,13 +2238,16 @@
             </div>
           </div>
 
-          <div class="hero-kpi">
+          <div class="outlook-card">
             <div>
-              <div class="kpi-top" style="margin-bottom:0.55rem;">
-                <span class="tool-badge" style="background:var(--accent-emerald-bg); color:var(--accent-emerald);">方向 02｜系統跨店複製</span>
+              <div class="kpi-top" style="margin-bottom:0.65rem;">
+                <span class="tool-badge" style="background:var(--accent-emerald-bg); color:var(--accent-emerald);">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  方向 02｜系統跨店複製
+                </span>
               </div>
-              <h3 style="font-size:1.12rem; font-weight:800; color:var(--ink-primary); margin-bottom:0.45rem;">試跑後推廣知識庫至其他門市</h3>
-              <p style="font-size:0.88rem; color:var(--ink-body); line-height:1.6;">
+              <h3>試跑後推廣知識庫至其他門市</h3>
+              <p>
                 12 月由微風南山先行試跑《SES 門市知識庫》，因公告為全台統一規範，2027 年可依試跑回饋優化後開放其他門市使用，並持續微調稽核項目。
               </p>
             </div>
@@ -1664,13 +2256,16 @@
             </div>
           </div>
 
-          <div class="hero-kpi">
+          <div class="outlook-card">
             <div>
-              <div class="kpi-top" style="margin-bottom:0.55rem;">
-                <span class="tool-badge" style="background:#E0F2FE; color:#0369A1;">方向 03｜轉換率優化</span>
+              <div class="kpi-top" style="margin-bottom:0.65rem;">
+                <span class="tool-badge" style="background:var(--accent-sky-bg); color:#0369A1;">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                  方向 03｜轉換率優化
+                </span>
               </div>
-              <h3 style="font-size:1.12rem; font-weight:800; color:var(--ink-primary); margin-bottom:0.45rem;">拉高優惠券核銷與穿戴導購</h3>
-              <p style="font-size:0.88rem; color:var(--ink-body); line-height:1.6;">
+              <h3>拉高優惠券核銷與穿戴導購</h3>
+              <p>
                 延續手錶銷售成長約 10% 的經驗，針對配件 9 折券約 1% 的使用率，未來可透過縮短券期與現場體驗動線引導，提升實際兌換成交。
               </p>
             </div>
@@ -1723,7 +2318,10 @@
                 <span class="stat-chip">LINE@ 1,032</span>
               </div>
               <div class="work-actions" style="margin-top:0.8rem;">
-                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Galaxy-Sport/" data-preview-title="Galaxy 揮汗有禮">頁內預覽</button>
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Galaxy-Sport/" data-preview-title="Galaxy 揮汗有禮">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  頁內預覽
+                </button>
                 <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/Galaxy-Sport/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
               </div>
             </div>
@@ -1745,7 +2343,10 @@
                 <span class="stat-chip">分享 785 次</span>
               </div>
               <div class="work-actions" style="margin-top:0.8rem;">
-                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/breeze-galaxycup/" data-preview-title="Galaxy 星際杯 ＆ 星際杯 2.0">頁內預覽</button>
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/breeze-galaxycup/" data-preview-title="Galaxy 星際杯 ＆ 星際杯 2.0">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  頁內預覽
+                </button>
                 <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/breeze-galaxycup/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
               </div>
             </div>
@@ -1768,7 +2369,10 @@
                 <span class="stat-chip">1,362 讚</span>
               </div>
               <div class="work-actions" style="margin-top:0.8rem;">
-                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Breeze-Scratch/" data-preview-title="Galaxy 馬上有禮">頁內預覽</button>
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Breeze-Scratch/" data-preview-title="Galaxy 馬上有禮">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  頁內預覽
+                </button>
                 <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/Breeze-Scratch/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
               </div>
             </div>
@@ -1790,7 +2394,10 @@
                 <span class="stat-chip">主管每日檢核</span>
               </div>
               <div class="work-actions" style="margin-top:0.8rem;">
-                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/breeze-audit-/" data-preview-title="微風南山稽核系統">頁內預覽</button>
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/breeze-audit-/" data-preview-title="微風南山稽核系統">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  頁內預覽
+                </button>
                 <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/breeze-audit-/" target="_blank" rel="noopener noreferrer">開啟系統 ↗</a>
               </div>
             </div>
@@ -1812,7 +2419,10 @@
                 <span class="stat-chip">可跨店複製</span>
               </div>
               <div class="work-actions" style="margin-top:0.8rem;">
-                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/samsung-audit-trainer/" data-preview-title="SES 門市知識庫｜活動規範與售價測驗平台">頁內預覽</button>
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/samsung-audit-trainer/" data-preview-title="SES 門市知識庫｜活動規範與售價測驗平台">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  頁內預覽
+                </button>
                 <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/samsung-audit-trainer/" target="_blank" rel="noopener noreferrer">開啟系統 ↗</a>
               </div>
             </div>
@@ -1834,7 +2444,10 @@
                 <span class="stat-chip">兌換 84 人</span>
               </div>
               <div class="work-actions" style="margin-top:0.8rem;">
-                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Galaxy-Christmas-Challenge/" data-preview-title="Galaxy 聖誕新挑戰">頁內預覽</button>
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Galaxy-Christmas-Challenge/" data-preview-title="Galaxy 聖誕新挑戰">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  頁內預覽
+                </button>
                 <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/Galaxy-Christmas-Challenge/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
               </div>
             </div>
@@ -1856,7 +2469,10 @@
                 <span class="stat-chip">答題 456 次</span>
               </div>
               <div class="work-actions" style="margin-top:0.8rem;">
-                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Galaxy-Monster/" data-preview-title="Galaxy 怪物">頁內預覽</button>
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Galaxy-Monster/" data-preview-title="Galaxy 怪物">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  頁內預覽
+                </button>
                 <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/Galaxy-Monster/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
               </div>
             </div>
@@ -1878,7 +2494,10 @@
                 <span class="stat-chip">猜測 272 次</span>
               </div>
               <div class="work-actions" style="margin-top:0.8rem;">
-                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Breeze-Distance-Challenge/" data-preview-title="Galaxy 挑戰星距離">頁內預覽</button>
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Breeze-Distance-Challenge/" data-preview-title="Galaxy 挑戰星距離">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  頁內預覽
+                </button>
                 <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/Breeze-Distance-Challenge/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
               </div>
             </div>
@@ -1900,7 +2519,10 @@
                 <span class="stat-chip">觸及 24,176</span>
               </div>
               <div class="work-actions" style="margin-top:0.8rem;">
-                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/breeze-inboody/" data-preview-title="Galaxy 夏日燃脂挑戰">頁內預覽</button>
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/breeze-inboody/" data-preview-title="Galaxy 夏日燃脂挑戰">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  頁內預覽
+                </button>
                 <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/breeze-inboody/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
               </div>
             </div>
@@ -1922,7 +2544,10 @@
                 <span class="stat-chip">LINE@ +830</span>
               </div>
               <div class="work-actions" style="margin-top:0.8rem;">
-                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/breeze-Prize-Wheel/" data-preview-title="轉轉 Galaxy">頁內預覽</button>
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/breeze-Prize-Wheel/" data-preview-title="轉轉 Galaxy">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  頁內預覽
+                </button>
                 <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/breeze-Prize-Wheel/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
               </div>
             </div>
@@ -1944,7 +2569,10 @@
                 <span class="stat-chip">測驗 550 次</span>
               </div>
               <div class="work-actions" style="margin-top:0.8rem;">
-                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Galaxy-Archetype-Quiz/" data-preview-title="解鎖你的 Galaxy 原型人格">頁內預覽</button>
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/Galaxy-Archetype-Quiz/" data-preview-title="解鎖你的 Galaxy 原型人格">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  頁內預覽
+                </button>
                 <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/Galaxy-Archetype-Quiz/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
               </div>
             </div>
@@ -1966,7 +2594,10 @@
                 <span class="stat-chip">兌換 137 人</span>
               </div>
               <div class="work-actions" style="margin-top:0.8rem;">
-                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/breezesamsung-S25Edge-Challenge/" data-preview-title="S25 Edge 輕巧配重挑戰賽">頁內預覽</button>
+                <button type="button" class="btn-mini btn-preview" data-preview-url="https://andyhhsu.github.io/breezesamsung-S25Edge-Challenge/" data-preview-title="S25 Edge 輕巧配重挑戰賽">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  頁內預覽
+                </button>
                 <a class="btn-mini btn-ext" href="https://andyhhsu.github.io/breezesamsung-S25Edge-Challenge/" target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a>
               </div>
             </div>
@@ -1992,7 +2623,7 @@
         </div>
         <div class="modal-controls">
           <a id="modalExternal" class="modal-open-btn" href="#" target="_blank" rel="noopener noreferrer">新分頁開啟 ↗</a>
-          <button type="button" class="modal-close-btn" id="modalClose">關閉 (Esc)</button>
+          <button type="button" class="modal-close-btn" id="modalClose">關閉</button>
         </div>
       </div>
       <div class="modal-frame-wrap">
@@ -2036,27 +2667,51 @@
 
       sortSelect.addEventListener('change', applyFilterAndSort);
 
-      // 2. Live Preview Modal
+      // 2. Campaign Chart View Toggle (Ranking vs 2025/2026 Comparison)
+      const viewTabBtns = document.querySelectorAll('.view-tab-btn');
+      const viewPanels = document.querySelectorAll('.view-panel');
+
+      viewTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.viewTarget;
+          viewTabBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          viewPanels.forEach((p) => {
+            p.hidden = p.id !== targetId;
+          });
+        });
+      });
+
+      // 3. Accessible Live Preview Modal with Focus Trap & Restoration
       const modal = document.getElementById('previewModal');
       const modalTitle = document.getElementById('modalTitle');
       const modalUrl = document.getElementById('modalUrl');
       const modalExt = document.getElementById('modalExternal');
       const modalFrame = document.getElementById('modalFrame');
       const modalClose = document.getElementById('modalClose');
+      let lastFocusedEl = null;
 
       function openPreview(url, title) {
+        lastFocusedEl = document.activeElement;
         modalTitle.textContent = title;
         modalUrl.textContent = url;
         modalExt.href = url;
         modalFrame.src = url;
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
+        modalClose.focus();
       }
 
       function closePreview() {
         modal.classList.remove('open');
         modalFrame.src = 'about:blank';
         document.body.style.overflow = '';
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
       }
 
       document.querySelectorAll('[data-preview-url]').forEach((btn) => {
@@ -2069,18 +2724,58 @@
       modal.addEventListener('click', (e) => {
         if (e.target === modal) closePreview();
       });
+
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('open')) closePreview();
+        if (!modal.classList.contains('open')) return;
+        if (e.key === 'Escape') {
+          closePreview();
+          return;
+        }
+        if (e.key === 'Tab') {
+          const focusables = [modalExt, modalClose];
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
       });
 
-      // 3. Scroll-Spy Active Navigation
+      // 4. Scroll-Triggered Bar Animations (Respecting Reduced Motion)
+      const animTargets = document.querySelectorAll('[data-animate="bars"]');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        animTargets.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        animTargets.forEach((el) => io.observe(el));
+      }
+
+      // 5. Scroll-Spy Navigation + Reading Progress Bar
       const sections = ['overview', 'operations', 'social', 'campaigns', 'outlook', 'portfolio'].map((id) =>
         document.getElementById(id)
       );
       const navLinks = document.querySelectorAll('.nav-links a');
+      const progressEl = document.getElementById('readProgress');
 
-      window.addEventListener('scroll', () => {
-        const y = window.scrollY + 140;
+      function updateScrollUI() {
+        const scrollTop = window.scrollY;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progressEl) {
+          progressEl.style.width = Math.min(100, (scrollTop / maxScroll) * 100).toFixed(1) + '%';
+        }
+        const y = scrollTop + 140;
         let currentId = 'overview';
         sections.forEach((sec) => {
           if (sec && sec.offsetTop <= y) currentId = sec.id;
@@ -2088,7 +2783,10 @@
         navLinks.forEach((a) => {
           a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
         });
-      }, { passive: true });
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
     })();
   </script>
 </body>
